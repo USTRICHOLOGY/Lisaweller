@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weller Trichology</title>
+<meta name="description" content="Weller Trichology is a hair and scalp clinic. Considered consultations, guided by assessment rather than guesswork, and a small home care range.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   WELLER TRICHOLOGY · one-page site, second direction
+   Built from Brand Guidelines, Edition 1 (November 2026).
+   Every class is prefixed wt- and scoped under .wt, so this block can sit
+   inside a Shopify theme without touching the theme's own styles.
+   ========================================================================== */
+:root{
+  /* The idea: the page runs root to tip. A lock of hair, drawn live, sweeps through
+     the opening and answers the cursor. A fine line under the bar grows from espresso
+     to champagne as you read down, and the page ends on the brand's strand photograph,
+     where it asks you to write in. Type is large and left-set. */
+  --wt-ivory:#F4EEE2;      /* ground, about 70% of the page */
+  --wt-paper:#FFFDFA;      /* panels */
+  --wt-ink:#14130F;        /* wordmark and body text */
+  --wt-tagline:#5F4A32;    /* secondary text on ivory */
+  --wt-espresso:#100802;   /* strand root, evening scene */
+  --wt-copper:#794E28;     /* links and small labels on ivory */
+  --wt-bronze:#BE9D7B;     /* links and small labels on espresso */
+  --wt-champagne:#D8C7A9;  /* strand tip, body text on espresso */
+  --wt-hairline:#C9BEAD;   /* fine rules */
+  --wt-display:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
+  --wt-body:"Jost","Century Gothic","Avenir Next",Avenir,"Helvetica Neue",Arial,sans-serif;
+  --wt-max:1368px;
+  --wt-gutter:clamp(20px,5vw,64px);
+  --wt-section:clamp(80px,10vw,152px);
+  --wt-bar-h:72px;
+  color-scheme:light;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--wt-ivory)}
+
+/* ---------- Base ---------- */
+.wt{position:relative;overflow-x:clip;font-family:var(--wt-body);font-size:1.0625rem;font-weight:400;line-height:1.65;color:var(--wt-ink);background:var(--wt-ivory);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+:where(.wt) *,:where(.wt) *::before,:where(.wt) *::after{box-sizing:border-box}
+:where(.wt) :is(h1,h2,h3,p,ul,ol,dl,dd,figure){margin:0}
+:where(.wt) :is(ul,ol){padding:0;list-style:none}
+:where(.wt) :is(img,svg,canvas){display:block;max-width:100%}
+:where(.wt) a{color:inherit}
+:where(.wt) button{font:inherit;color:inherit;background:none;border:0;padding:0;border-radius:0;cursor:pointer}
+:where(.wt) :is(input,select,textarea){font:inherit;color:inherit;border-radius:0}
+.wt ::selection{background:var(--wt-champagne);color:var(--wt-ink)}
+:where(.wt) p{text-wrap:pretty}
+.wt :focus-visible{outline:2px solid var(--wt-copper);outline-offset:3px}
+.wt-book :focus-visible{outline-color:var(--wt-bronze)}
+.wt [tabindex="-1"]:focus{outline:none}
+.wt-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wt-skip{position:absolute;left:-9999px;top:16px;z-index:100;padding:12px 18px;background:var(--wt-ink);color:var(--wt-ivory);text-decoration:none}
+.wt-skip:focus{left:16px}
+.wt-defs{position:absolute;width:0;height:0;overflow:hidden}
+
+/* Layers: the lock of hair, then content, then the bar */
+.wt-wrap{position:relative;z-index:2;max-width:var(--wt-max);margin-inline:auto;padding-inline:var(--wt-gutter)}
+
+/* ---------- Type ---------- */
+.wt-display{font-family:var(--wt-display);font-weight:500;line-height:.98;letter-spacing:-.012em;text-wrap:balance}
+.wt-xl{font-size:clamp(2.5rem,6vw,5.25rem)}
+.wt-lead{font-family:var(--wt-display);font-style:italic;font-weight:400;font-size:clamp(1.375rem,2.1vw,1.875rem);line-height:1.28;color:var(--wt-tagline);text-wrap:balance}
+.wt-label{font-size:.75rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;line-height:1.5;color:var(--wt-copper)}
+.wt-label--quiet{color:var(--wt-tagline)}
+.wt-muted{color:var(--wt-tagline)}
+.wt-fine{font-size:.9375rem;line-height:1.55;color:var(--wt-tagline)}
+
+/* ---------- Buttons and links ---------- */
+/* Buttons: a soft capsule. Under the cursor a highlight appears and follows it across the button, as the sheen does on the hair. */
+.wt-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 36px;border:0;border-radius:999px;font-family:var(--wt-body);font-size:.8125rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .2s ease-out}
+.wt-btn::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s}
+.wt-btn:focus-visible::after,.wt-btn:active::after{opacity:1}
+.wt-btn:active{transform:scale(.975)}
+@media (hover:hover){
+  .wt-btn:hover::after{opacity:1}
+}
+.wt-btn--primary{background:var(--wt-ink);color:var(--wt-ivory)}
+.wt-btn--primary::after{background:radial-gradient(170px 74px at var(--wt-mx,50%) 24%,rgba(222,190,150,.5),rgba(150,98,52,.36) 46%,transparent 86%)}
+.wt-btn--ivory{background:var(--wt-ivory);color:var(--wt-ink)}
+.wt-btn--ivory::after{background:radial-gradient(150px 70px at var(--wt-mx,50%) 24%,rgba(255,253,250,.95),rgba(255,253,250,.3) 34%,transparent 62%),linear-gradient(var(--wt-champagne),var(--wt-champagne))}
+.wt-btn--block{width:100%}
+/* Text links: a fine rule that a strand-coloured line draws over, root to tip */
+.wt-link{display:inline-flex;align-items:center;min-height:44px;font-size:.75rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--wt-copper);text-decoration:none;white-space:nowrap;background:linear-gradient(90deg,var(--wt-espresso),var(--wt-copper) 55%,var(--wt-bronze)) no-repeat 0 calc(50% + 11px)/0 1.5px,linear-gradient(var(--wt-hairline),var(--wt-hairline)) no-repeat 0 calc(50% + 11px)/100% 1px;transition:background-size .45s cubic-bezier(.22,.7,.2,1)}
+.wt-link:hover,.wt-link:focus-visible{background-size:100% 1.5px,100% 1px}
+.wt-navlink{display:inline-flex;align-items:center;min-height:44px;font-family:var(--wt-display);font-style:italic;font-weight:500;font-size:1.25rem;line-height:1;text-decoration:none;white-space:nowrap;color:var(--wt-ink);background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 78%;background-size:0 1px;transition:background-size .35s cubic-bezier(.2,.7,.1,1),color .2s}
+.wt-navlink:hover{background-size:100% 1px}
+
+/* ---------- Bar: quiet over the opening, ivory once you scroll ---------- */
+.wt-bar{position:fixed;inset:0 0 auto 0;z-index:30;border-bottom:1px solid transparent;transition:background-color .3s,border-color .3s}
+/* a hair short of opaque: a fully opaque fixed bar lets some browsers trim the hair drawn beneath it */
+.wt-bar.is-solid{background:rgba(244,238,226,.996);border-bottom-color:var(--wt-hairline)}
+.wt-bar__inner{max-width:var(--wt-max);margin-inline:auto;padding-inline:var(--wt-gutter);height:var(--wt-bar-h);display:flex;align-items:center;gap:clamp(18px,2.6vw,40px)}
+/* Wordmark shows only when neither the primary logo nor the footer wordmark is in view */
+.wt-bar__brand{display:block;margin-right:auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.wt-bar.is-solid:not(.is-end) .wt-bar__brand{opacity:1;visibility:visible}
+.wt-bar__brand img{width:140px;height:auto}
+.wt-bar__links{display:flex;gap:inherit}
+.wt-bar__menu{display:none}
+/* how far down the page you are: one fine line, espresso at the root to champagne at the tip, uncovered as you read */
+.wt-progress{position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:linear-gradient(90deg,var(--wt-espresso),var(--wt-copper) 42%,var(--wt-bronze) 80%,var(--wt-champagne));clip-path:inset(0 calc((1 - var(--wt-progress,0))*100%) 0 0);pointer-events:none}
+
+/* ---------- Opening: logo, the line, and a lock of hair that answers the cursor ---------- */
+/* tall enough for the headline to clear the hair, on short wide windows too */
+.wt-hero{position:relative;min-height:max(clamp(640px,94vh,940px),min(58vw,800px));padding-top:52px;touch-action:pan-y}
+.wt-hero__lock{position:absolute;inset:30% 0 -180px 0;z-index:1;pointer-events:none}
+.wt-hero__lock canvas{width:100%;height:100%}
+/* no WebGL: a still of the same lock */
+.wt-hero__lock.is-static{background:url("assets/lock-still.webp") center/100% 100% no-repeat}
+.wt-hero__lock.is-static canvas{display:none}
+.wt-hero__inner{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.wt-hero__logo{grid-column:1 / span 5;justify-self:start;display:block;margin-bottom:clamp(40px,4.4vw,60px)}
+.wt-hero__logo img{width:168px;height:auto}
+.wt-hero__title{grid-column:1 / span 8;font-family:var(--wt-display);font-weight:500;font-size:clamp(3.25rem,9.2vw,9.25rem);line-height:.92;letter-spacing:-.018em}
+.wt-line{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.16em}
+.wt-line>span{display:block;animation:wt-rise 1.1s cubic-bezier(.2,.7,.1,1) both}
+.wt-line:nth-child(2)>span{animation-delay:.09s}
+.wt-line:nth-child(3)>span{animation-delay:.18s}
+.wt-hero__aside{grid-column:9 / span 4;display:grid;gap:18px;justify-items:start;padding-top:clamp(8px,1.3vw,20px);animation:wt-fade 1s .45s both}
+.wt-hero__aside p:not(.wt-label){max-width:30ch;color:var(--wt-tagline)}
+.wt-hero__aside .wt-btn{margin-top:8px}
+@keyframes wt-rise{from{transform:translateY(108%)}to{transform:none}}
+@keyframes wt-fade{from{opacity:0}to{opacity:1}}
+
+/* ---------- Sections ---------- */
+.wt-section{position:relative;padding-block:var(--wt-section);scroll-margin-top:var(--wt-bar-h)}
+
+/* Meet Lisa: the portrait stays in view while her letter is read; on small screens it sits above the letter */
+.wt-about__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,2.4vw,40px);align-items:start}
+.wt-about__portrait{grid-column:1 / span 5;position:sticky;top:calc(var(--wt-bar-h) + 28px);border-bottom:1px solid var(--wt-hairline)}
+.wt-about__portrait img{display:block;width:100%;height:auto}
+.wt-about__text{grid-column:7 / span 6;padding-top:clamp(8px,2vw,32px)}
+.wt-about__role{margin-top:22px;line-height:1.6;color:var(--wt-tagline)}
+.wt-about__letter{display:grid;gap:1.2em;max-width:60ch;margin-top:clamp(32px,4vw,56px);line-height:1.72}
+.wt-about__letter p:first-child{font-family:var(--wt-display);font-size:clamp(1.375rem,1.9vw,1.75rem);line-height:1.34}
+.wt-about__sign{margin-top:34px;font-family:var(--wt-display);font-style:italic;font-size:clamp(2rem,3vw,2.75rem);line-height:1.05}
+.wt-about__more{max-width:60ch;margin-top:30px;padding-top:18px;border-top:1px solid var(--wt-hairline);color:var(--wt-tagline)}
+.wt-about__more a{color:var(--wt-copper);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.wt-about__more a:hover{color:var(--wt-ink)}
+
+/* The hair returns between sections: a full lock from edge to edge, tucked into the space above and below it */
+.wt-flow{position:relative;z-index:1;height:clamp(230px,29vw,400px);margin-block:calc(var(--wt-section)*-.5);pointer-events:none}
+.wt-flow canvas{position:absolute;inset:0;width:100%;height:100%}
+.wt-flow.is-off{display:none}
+
+/* Approach: four steps set as a stair */
+.wt-approach{padding-top:calc(var(--wt-section) + 88px)}
+.wt-approach__body{display:grid;margin-top:clamp(64px,8vw,120px)}
+.wt-approach__body>*{grid-area:1 / 1}
+.wt-stairs{--wt-drop:clamp(48px,6vw,92px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(20px,2.4vw,40px);align-items:start}
+.wt-stairs li{display:grid;gap:10px;align-content:start}
+.wt-stairs li:nth-child(2){margin-top:var(--wt-drop)}
+.wt-stairs li:nth-child(3){margin-top:calc(var(--wt-drop)*2)}
+.wt-stairs li:nth-child(4){margin-top:calc(var(--wt-drop)*3)}
+.wt-stairs__num{font-family:var(--wt-display);font-style:italic;font-size:clamp(2.75rem,4vw,3.75rem);line-height:1;color:var(--wt-copper)}
+.wt-stairs h3{font-family:var(--wt-display);font-weight:600;font-size:clamp(1.75rem,2.4vw,2.25rem);line-height:1.1}
+.wt-stairs p{max-width:30ch;font-size:1rem;line-height:1.6;color:var(--wt-tagline)}
+.wt-approach__lead{align-self:end;justify-self:start;max-width:19ch}
+
+/* Consultations: an index in large type */
+.wt-consult__intro{margin-bottom:clamp(28px,3.4vw,48px)}
+.wt-index{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);column-gap:clamp(24px,4vw,64px);align-items:start}
+.wt-index>li{display:contents}
+.wt-index h3{grid-column:1;font:inherit}
+.wt-index__name{display:block;width:100%;padding-block:.07em;text-align:left;font-family:var(--wt-display);font-weight:500;font-size:clamp(2.5rem,6.2vw,5.75rem);line-height:1.02;letter-spacing:-.012em;color:rgb(95 74 50 / .7);transition:color .3s,transform .5s cubic-bezier(.2,.7,.1,1)}
+.wt-index>li.is-active .wt-index__name{color:var(--wt-ink);transform:translateX(.28em)}
+.wt-index__detail{grid-column:2;grid-row:1 / span 3;align-self:center;display:grid;gap:12px;justify-items:start;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.wt-index>li.is-active .wt-index__detail{opacity:1;visibility:visible}
+.wt-index__detail p{color:var(--wt-tagline)}
+
+/* Shop: five products on one shelf */
+.wt-shop__head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.wt-shop__head h2{grid-column:1 / span 7}
+.wt-shop__head p{grid-column:9 / span 4}
+/* the pictures are all one height, so the line under them stays level however long a name runs */
+.wt-shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start}
+.wt-shelf__item{display:grid;justify-items:center;min-width:0}
+.wt-shelf__art{display:block;width:min(100%,236px);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.wt-shelf__art :is(svg,img){width:100%;height:auto}
+.wt-shelf__art img{aspect-ratio:240/252;object-fit:contain;object-position:50% 100%}
+.wt-shelf__item[aria-selected="true"] .wt-shelf__art{transform:scale(1.07)}
+.wt-shelf__item:hover .wt-shelf__label{color:var(--wt-ink)}
+.wt-shelf__label{position:relative;display:block;width:100%;min-height:calc(17px + 2.4rem);padding:16px 6px 0;line-height:1.6;border-top:1px solid var(--wt-hairline);text-align:center;font-size:.75rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--wt-tagline);transition:color .3s}
+.wt-shelf__label::before{content:"";position:absolute;left:0;right:0;top:-2px;height:3px;background:var(--wt-ink);transform:scaleX(0);transition:transform .45s cubic-bezier(.2,.7,.1,1)}
+.wt-shelf__item[aria-selected="true"] .wt-shelf__label{color:var(--wt-ink)}
+.wt-shelf__item[aria-selected="true"] .wt-shelf__label::before{transform:scaleX(1)}
+/* keyboard focus shows on the line and the name, not as a box around the product */
+.wt-shelf__item:focus-visible{outline:none}
+.wt-shelf__item:focus-visible .wt-shelf__label{color:var(--wt-copper)}
+.wt-shelf__item:focus-visible .wt-shelf__label::before{background:var(--wt-copper)}
+.wt-pick{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:24px;align-items:start;padding-top:clamp(36px,4.4vw,64px);transition:opacity .2s}
+.wt-pick.is-swapping{opacity:0}
+.wt-pick__name{grid-column:1 / span 5;display:grid;gap:10px}
+.wt-pick__name h3{font-family:var(--wt-display);font-weight:500;font-size:clamp(2.5rem,4.6vw,4.25rem);line-height:.98;letter-spacing:-.012em}
+.wt-pick__meta{font-size:1.125rem}
+.wt-pick__text{grid-column:6 / span 4;display:grid;gap:14px}
+.wt-pick__use{padding-top:14px;border-top:1px solid var(--wt-hairline);color:var(--wt-tagline)}
+.wt-pick__buy{grid-column:10 / span 3;display:grid;gap:12px}
+.wt-stepper{display:inline-flex;align-items:center;justify-self:start;padding:3px;border:1px solid var(--wt-tagline);border-radius:999px}
+.wt-stepper button{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;font-size:1.125rem;line-height:1;transition:background-color .25s,color .25s}
+.wt-stepper button:hover{background:var(--wt-ink);color:var(--wt-ivory)}
+.wt-stepper output{min-width:32px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* Questions: answers share an edge with the heading, questions hang to the left */
+.wt-faq__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(24px,4vw,64px)}
+.wt-faq__grid h2{grid-column:2;margin-bottom:clamp(40px,5vw,72px)}
+.wt-qa{grid-column:1 / -1;border-bottom:1px solid var(--wt-hairline)}
+.wt-qa>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(24px,4vw,64px);align-items:baseline;padding-block:26px;border-top:1px solid var(--wt-hairline)}
+.wt-qa dt{font-family:var(--wt-display);font-style:italic;font-weight:500;font-size:clamp(1.5rem,2.2vw,1.875rem);line-height:1.15;text-wrap:balance}
+.wt-qa dd{max-width:56ch;color:var(--wt-tagline)}
+
+/* Book: the evening scene. Texture under a 58% espresso scrim, never bare under text */
+.wt-book{position:relative;padding-block:var(--wt-section);scroll-margin-top:var(--wt-bar-h);background:var(--wt-espresso);color:var(--wt-ivory)}
+/* the hair behind this scene is drawn live. Where a browser cannot do that, the brand's strand photograph stands in */
+.wt-book.is-photo{background:var(--wt-espresso) url("assets/weller-strand-texture.jpg") center/cover no-repeat}
+.wt-book__hair{position:absolute;inset:0;pointer-events:none}
+.wt-book__hair canvas{position:absolute;inset:0;width:100%;height:100%}
+.wt-book__hair.is-off{display:none}
+/* the espresso scrim that keeps text off the hair: deepest behind the words, lighter on the open side so the hair shows */
+.wt-book::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(16,8,2,.72),rgba(16,8,2,.62) 46%,rgba(16,8,2,.42))}
+.wt-book__title{max-width:none}
+.wt-book__title em{font-style:italic;font-weight:400}
+.wt-letter{max-width:min(100%,43rem);margin-top:clamp(36px,4.4vw,64px)}
+.wt-letter__text{font-family:var(--wt-display);font-weight:500;font-size:clamp(1.625rem,2.9vw,2.375rem);line-height:1.62}
+.wt-letter :is(input,select){height:1.36em;padding:0 .14em;margin:0 .08em;background-color:transparent;border:0;border-bottom:1px solid var(--wt-bronze);font-style:italic;color:var(--wt-ivory);max-width:100%;vertical-align:baseline;field-sizing:content}
+.wt-letter ::placeholder{color:var(--wt-champagne);opacity:.78}
+.wt-letter :is(input,select):focus-visible{outline-offset:4px}
+#wt-f-name{width:11ch}
+#wt-f-message{width:23ch}
+#wt-f-email{width:12ch}
+#wt-f-phone{width:27ch}
+@supports (field-sizing:content){
+  .wt-letter input{width:auto;min-width:4ch}
+}
+.wt-letter select{appearance:none;-webkit-appearance:none;padding-right:1em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23BE9D7B' stroke-width='1.3'/%3E%3C/svg%3E") right .15em center no-repeat;cursor:pointer}
+.wt-letter option{font-style:normal;color:var(--wt-ink);background:var(--wt-ivory)}
+.wt-letter__foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:clamp(28px,3.2vw,44px)}
+.wt-note{padding:14px 16px;border:1px solid var(--wt-hairline);font-size:.9375rem;line-height:1.55;color:var(--wt-tagline)}
+.wt-note.is-active{border-color:var(--wt-tagline);color:var(--wt-ink)}
+.wt-book .wt-note{margin-top:20px;max-width:34rem;border-color:var(--wt-bronze);color:var(--wt-champagne)}
+.wt-contact{display:flex;flex-wrap:wrap;gap:20px clamp(28px,5vw,72px);margin-top:clamp(56px,7vw,104px);padding-top:22px;border-top:1px solid rgba(216,199,169,.3);max-width:min(100%,43rem)}
+.wt-contact dt{font-size:.75rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--wt-bronze)}
+.wt-contact dd{color:var(--wt-champagne)}
+
+/* Footer: the wordmark, large, with its clear space */
+.wt-footer{padding-block:clamp(88px,10vw,128px) 36px}
+/* the mark and the wordmark side by side, centred: the mark stands about one and a half times the height of the wordmark */
+.wt-footer__brand{--wt-word:clamp(190px,42vw,560px);display:flex;align-items:center;justify-content:center;gap:calc(var(--wt-word)*.085)}
+.wt-footer__mark{width:calc(var(--wt-word)*.5);height:auto}
+.wt-footer__word{width:var(--wt-word);height:auto}
+.wt-footer__row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 40px;margin-top:clamp(88px,10vw,128px);padding-top:18px;border-top:1px solid var(--wt-hairline)}
+.wt-footer__nav{display:flex;flex-wrap:wrap;gap:0 28px}
+.wt-footer__policies{display:flex;flex-wrap:wrap;gap:0 24px}
+.wt-footer__policies[hidden]{display:none}
+.wt-footer__fine{max-width:62ch;padding-top:14px;font-size:.875rem;line-height:1.6;color:var(--wt-tagline)}
+
+/* ---------- Dialogs: bag and menu ---------- */
+.wt dialog{padding:0;border:0;border-radius:0;color:var(--wt-ink)}
+.wt dialog::backdrop{background:rgba(16,8,2,.58)}
+.wt-drawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(460px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;background:var(--wt-ivory)}
+.wt-drawer[open]{display:flex;flex-direction:column;animation:wt-in-right .35s cubic-bezier(.2,.7,.1,1)}
+.wt-drawer__head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;border-bottom:1px solid var(--wt-hairline)}
+.wt-drawer__title{font-family:var(--wt-display);font-weight:500;font-size:2rem;line-height:1.1}
+.wt-drawer__body{flex:1;overflow-y:auto;padding:4px 28px 24px}
+.wt-drawer__foot{display:grid;gap:14px;padding:22px 28px 28px;border-top:1px solid var(--wt-hairline)}
+.wt-drawer__foot:empty{display:none}
+.wt-bag__empty{display:grid;gap:10px;justify-items:start;padding-top:28px}
+.wt-line-item{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:start;padding-block:20px;border-bottom:1px solid var(--wt-hairline)}
+.wt-line-item__thumb{aspect-ratio:4/5;background:var(--wt-paper)}
+.wt-line-item__thumb :is(svg,img){width:100%;height:100%;object-fit:cover}
+.wt-line-item__thumb img{padding:8px 6px;object-fit:contain}
+.wt-line-item__info{display:grid;gap:4px;justify-items:start}
+.wt-line-item__name{font-family:var(--wt-display);font-weight:600;font-size:1.375rem;line-height:1.1}
+.wt-line-item__meta{font-size:.875rem;color:var(--wt-tagline)}
+.wt-line-item__row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-top:8px}
+.wt-menu__list li{border-bottom:1px solid var(--wt-hairline)}
+.wt-menu__list a{display:block;padding-block:16px;font-family:var(--wt-display);font-weight:500;font-size:2.25rem;line-height:1.1;text-decoration:none}
+.wt-menu__list a:hover{color:var(--wt-copper)}
+@keyframes wt-in-right{from{transform:translateX(32px);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- Narrower screens ---------- */
+@media (max-width:899px){
+  .wt-about__grid{grid-template-columns:1fr;row-gap:36px}
+  .wt-about__portrait,.wt-about__text{grid-column:1}
+  .wt-about__portrait{position:static;max-width:440px}
+  .wt-about__text{padding-top:0}
+  .wt-book::before{background:rgba(16,8,2,.66)}
+  .wt-bar__links{display:none}
+  .wt-bar__menu{display:inline-flex}
+  .wt-bar__brand img{width:128px}
+  .wt-hero{min-height:0;padding-top:48px}
+  .wt-hero__lock{position:relative;inset:auto;height:clamp(230px,66vw,380px);margin-top:28px}
+  .wt-hero__inner{grid-template-columns:1fr}
+  .wt-hero__logo,.wt-hero__title,.wt-hero__aside{grid-column:1}
+  .wt-hero__logo img{width:160px}
+  .wt-hero__title{font-size:clamp(3.25rem,15.5vw,6.5rem)}
+  .wt-hero__aside{padding-top:28px}
+  .wt-approach{padding-top:var(--wt-section)}
+  .wt-approach__body{gap:44px}
+  .wt-approach__body>*{grid-area:auto}
+  .wt-approach__lead{max-width:24ch;order:-1}
+  .wt-stairs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
+  .wt-stairs li:nth-child(n){margin-top:0}
+  .wt-index{display:block;border-bottom:1px solid var(--wt-hairline)}
+  .wt-index>li{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-block:22px;border-top:1px solid var(--wt-hairline)}
+  .wt-index h3,.wt-index__detail{grid-column:auto;grid-row:auto}
+  .wt-index__name,.wt-index>li.is-active .wt-index__name{color:var(--wt-ink);transform:none;cursor:default}
+  .wt-index__detail{opacity:1;visibility:visible}
+  .wt-shop__head{grid-template-columns:1fr;row-gap:20px}
+  .wt-shop__head h2,.wt-shop__head p{grid-column:1}
+  .wt-pick{grid-template-columns:1fr}
+  .wt-pick__name,.wt-pick__text,.wt-pick__buy{grid-column:1}
+  .wt-pick__buy{max-width:340px}
+  .wt-faq__grid{grid-template-columns:1fr}
+  .wt-faq__grid h2{grid-column:1}
+  .wt-qa>div{grid-template-columns:1fr;row-gap:8px}
+}
+@media (max-width:699px){
+  .wt-shelf{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:42%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--wt-gutter)*-1);padding-inline:var(--wt-gutter)}
+  .wt-shelf::-webkit-scrollbar{display:none}
+  .wt-shelf__item{scroll-snap-align:center}
+}
+@media (max-width:559px){
+  .wt-stairs{grid-template-columns:1fr}
+  .wt-drawer__head,.wt-drawer__body,.wt-drawer__foot{padding-inline:20px}
+  #wt-f-message,#wt-f-phone{max-width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .wt *,.wt *::before,.wt *::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wt" id="top">
+  <a class="wt-skip" href="#main">Skip to content</a>
+
+  <!-- Shared shading for the drawn packaging. Not needed once real product photos are in place. -->
+  <svg class="wt-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="wt-g-glass" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#050201"/><stop offset=".1" stop-color="#2A160A"/><stop offset=".2" stop-color="#6A4424"/><stop offset=".3" stop-color="#2E190C"/><stop offset=".6" stop-color="#150A04"/><stop offset=".9" stop-color="#0A0502"/><stop offset="1" stop-color="#030100"/>
+      </linearGradient>
+      <linearGradient id="wt-g-ivory" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#D5C8B2"/><stop offset=".12" stop-color="#EFE7D8"/><stop offset=".3" stop-color="#FAF6EE"/><stop offset=".6" stop-color="#F4EEE2"/><stop offset=".88" stop-color="#E7DDCB"/><stop offset="1" stop-color="#CBBDA5"/>
+      </linearGradient>
+      <linearGradient id="wt-g-metal" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#8A6A49"/><stop offset=".18" stop-color="#D8C7A9"/><stop offset=".3" stop-color="#EFE3CD"/><stop offset=".5" stop-color="#BE9D7B"/><stop offset=".85" stop-color="#9A7A58"/><stop offset="1" stop-color="#6F5338"/>
+      </linearGradient>
+      <linearGradient id="wt-g-ink" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#050403"/><stop offset=".2" stop-color="#3B352D"/><stop offset=".36" stop-color="#14130F"/><stop offset="1" stop-color="#050403"/>
+      </linearGradient>
+      <linearGradient id="wt-g-curve" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#100802" stop-opacity=".24"/><stop offset=".14" stop-color="#100802" stop-opacity="0"/><stop offset=".8" stop-color="#100802" stop-opacity="0"/><stop offset="1" stop-color="#100802" stop-opacity=".28"/>
+      </linearGradient>
+      <radialGradient id="wt-g-glow">
+        <stop offset="0" stop-color="#D08A54" stop-opacity=".7"/><stop offset=".5" stop-color="#D08A54" stop-opacity=".28"/><stop offset="1" stop-color="#D08A54" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="wt-g-shadow">
+        <stop offset="0" stop-color="#100802" stop-opacity=".3"/><stop offset="1" stop-color="#100802" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+  </svg>
+
+
+  <!-- BAR -->
+  <header class="wt-bar" id="wt-bar">
+    <div class="wt-bar__inner">
+      <a class="wt-bar__brand" href="#top" aria-label="Weller Trichology, back to top">
+        <img src="assets/weller-wordmark.png" width="1400" height="322" alt="Weller Trichology">
+      </a>
+      <nav class="wt-bar__links" aria-label="Main">
+        <a class="wt-navlink" href="#approach">Approach</a>
+        <a class="wt-navlink" href="#about">About</a>
+        <a class="wt-navlink" href="#consultations">Consultations</a>
+        <a class="wt-navlink" href="#shop">Shop</a>
+        <a class="wt-navlink" href="#questions">Questions</a>
+        <a class="wt-navlink" href="#book">Book</a>
+      </nav>
+      <button class="wt-navlink" type="button" data-open="wt-bag" data-bag-button>Bag (<span data-bag-count>0</span>)</button>
+      <button class="wt-navlink wt-bar__menu" type="button" data-open="wt-menu">Menu</button>
+    </div>
+    <span class="wt-progress" aria-hidden="true"></span>
+  </header>
+
+  <main id="main">
+
+    <!-- OPENING -->
+    <section class="wt-hero" id="wt-hero" aria-labelledby="wt-hero-title">
+      <div class="wt-wrap wt-hero__inner">
+        <a class="wt-hero__logo" href="#top" aria-label="Weller Trichology">
+          <img src="assets/weller-logo-primary.png" width="600" height="446" alt="Weller Trichology. The Weller Way.">
+        </a>
+        <h1 class="wt-hero__title" id="wt-hero-title">
+          <span class="wt-line"><span>Healthy hair</span></span>
+          <span class="wt-line"><span>starts at</span></span>
+          <span class="wt-line"><span>the scalp</span></span>
+        </h1>
+        <div class="wt-hero__aside">
+          <p class="wt-label">Hair &amp; scalp clinic</p>
+          <p>Considered consultations, guided by assessment rather than guesswork.</p>
+          <a class="wt-btn wt-btn--primary" href="#book">Book a consultation</a>
+        </div>
+      </div>
+      <!-- A lock of hair, drawn live one fibre at a time. It sways, and parts when the cursor or a finger passes through it. -->
+      <div class="wt-hero__lock" id="wt-lock-box" aria-hidden="true"><canvas id="wt-lock"></canvas></div>
+    </section>
+
+    <!-- APPROACH -->
+    <section class="wt-section wt-approach" id="approach" aria-labelledby="wt-approach-title">
+      <div class="wt-wrap">
+        <h2 class="wt-display wt-xl" id="wt-approach-title">Calm, precise care<br>for hair and scalp.</h2>
+        <div class="wt-approach__body">
+          <ol class="wt-stairs">
+            <li>
+              <span class="wt-stairs__num" aria-hidden="true">i.</span>
+              <h3>Listen</h3>
+              <p>Listening comes before advice. We ask about your history, your routine and what you have noticed.</p>
+            </li>
+            <li>
+              <span class="wt-stairs__num" aria-hidden="true">ii.</span>
+              <h3>Assess</h3>
+              <p>We look closely at your scalp and hair, so what we suggest rests on what we can see.</p>
+            </li>
+            <li>
+              <span class="wt-stairs__num" aria-hidden="true">iii.</span>
+              <h3>Plan</h3>
+              <p>Your plan sets out what we'll try, and what to expect.</p>
+            </li>
+            <li>
+              <span class="wt-stairs__num" aria-hidden="true">iv.</span>
+              <h3>Review</h3>
+              <p>We meet again, see how your scalp is responding and adjust the plan with you.</p>
+            </li>
+          </ol>
+          <p class="wt-lead wt-approach__lead">We start by listening, then look closely at the scalp.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEET LISA: her portrait stands on a fine line, as the products do, and her letter runs beside it -->
+    <section class="wt-section wt-about" id="about" aria-labelledby="wt-about-title">
+      <div class="wt-wrap wt-about__grid">
+        <figure class="wt-about__portrait">
+          <img src="assets/lisa-weller.webp" width="1128" height="1394" alt="Lisa Weller" loading="lazy">
+        </figure>
+        <div class="wt-about__text">
+          <h2 class="wt-display wt-xl" id="wt-about-title">Meet Lisa Weller</h2>
+          <p class="wt-about__role">Founder of Weller Trichology and Twirl Salon<br>AMCA Certified Hair Loss Practitioner<br>Associate Trichologist</p>
+          <div class="wt-about__letter">
+            <p>For 27 years, I’ve helped women and men look and feel their best through their hair. My work has taken me from behind the chair at Twirl Salon in San Antonio to backstage with Chanel, Valentino, and Dolce &amp; Gabbana. I’ve styled some of the world’s most recognizable stars for the Oscars, Cannes, and the Met Gala.</p>
+            <p>I spent those years learning how to care for hair once it grows beyond the scalp. I also learned that even people with a whole team helping them get ready for the red carpet can worry about changes in their hair. I knew how to make hair look fuller. Over time, I wanted to understand why it was thinning in the first place. When my own hair started changing, those questions became personal.</p>
+            <p>That curiosity led me to study trichology, the science of hair and scalp health, and to open Weller Trichology inside Twirl Salon. I wanted women and men to have a private place to talk about what’s changing, ask the questions they may have been holding back, and leave with a plan.</p>
+            <p>I’ve always said healthy hair is the prettiest hair. Now I’d add that healthy hair begins long before it leaves the scalp. That’s the idea behind The Weller Way™, my five-step approach to caring for your hair and scalp. Step five is what I’ve spent 27 years doing at Twirl: caring for the hair you can see and touch every day.</p>
+            <p>I want to help you feel good about your hair today and care for it for years to come. And if you’re worried about what’s changing, I want you to know there is hope.</p>
+          </div>
+          <p class="wt-about__sign">XO,<br>Lisa</p>
+          <p class="wt-about__more">Read more about my styling career at <a href="https://www.twirlhair.com/" target="_blank" rel="noopener">Twirl Salon</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The hair returns between sections, a shade lighter each time. Drawn live, like the lock in the opening. -->
+    <div class="wt-flow" id="wt-flow-a" aria-hidden="true"><canvas></canvas></div>
+
+    <!-- CONSULTATIONS -->
+    <section class="wt-section wt-consult" id="consultations" aria-labelledby="wt-consult-title">
+      <div class="wt-wrap">
+        <h2 class="wt-lead wt-consult__intro" id="wt-consult-title">Three ways to begin. Appointments last around an hour.</h2>
+        <ul class="wt-index" id="wt-index">
+          <li class="is-active">
+            <h3><button class="wt-index__name" type="button">Scalp assessment</button></h3>
+            <div class="wt-index__detail">
+              <p>A close, unhurried look at your scalp and hair, with time to talk through what we see.</p>
+              <a class="wt-link" href="#book" data-interest="Scalp assessment">Book an assessment</a>
+            </div>
+          </li>
+          <li>
+            <h3><button class="wt-index__name" type="button">Hair loss consultation</button></h3>
+            <div class="wt-index__detail">
+              <p>A conversation about your history and concerns, followed by an assessment. You leave with a clearer picture of what may be happening and what the options are.</p>
+              <a class="wt-link" href="#book" data-interest="Hair loss consultation">Book a consultation</a>
+            </div>
+          </li>
+          <li>
+            <h3><button class="wt-index__name" type="button">Treatment plan</button></h3>
+            <div class="wt-index__detail">
+              <p>A written plan that sets out what we'll try, and what to expect. We review it with you as things change.</p>
+              <a class="wt-link" href="#book" data-interest="Treatment plan">Ask about a plan</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SHOP: five products on one shelf, drawn from the settings block in the script below -->
+    <section class="wt-section wt-shop" id="shop" aria-labelledby="wt-shop-title">
+      <div class="wt-wrap">
+        <div class="wt-shop__head">
+          <h2 class="wt-display wt-xl" id="wt-shop-title">Care that continues at home.</h2>
+          <p class="wt-muted">A small range for home, chosen to sit alongside your plan. Each product has one clear job, and we'll show you how to use it.</p>
+        </div>
+        <div class="wt-shelf" id="wt-shelf" role="tablist" aria-label="Home care range"></div>
+        <noscript><p class="wt-muted">Please turn on JavaScript to see the home care range.</p></noscript>
+        <div class="wt-pick" id="wt-pick" role="tabpanel" tabindex="0">
+          <div class="wt-pick__name">
+            <h3 id="wt-pick-name"></h3>
+            <p class="wt-pick__meta" id="wt-pick-size" hidden></p>
+          </div>
+          <div class="wt-pick__text">
+            <p id="wt-pick-summary"></p>
+            <p class="wt-pick__use" id="wt-pick-use"></p>
+          </div>
+          <div class="wt-pick__buy">
+            <div class="wt-stepper" role="group" aria-label="Quantity">
+              <button type="button" id="wt-pick-dec" aria-label="Decrease quantity">&minus;</button>
+              <output id="wt-pick-qty" aria-live="polite">1</output>
+              <button type="button" id="wt-pick-inc" aria-label="Increase quantity">+</button>
+            </div>
+            <button class="wt-btn wt-btn--primary wt-btn--block" type="button" id="wt-pick-add">Add to bag</button>
+            <p class="wt-fine">Not sure what suits you? We can talk it through at your consultation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUESTIONS -->
+    <div class="wt-flow" id="wt-flow-b" aria-hidden="true"><canvas></canvas></div>
+
+    <section class="wt-section wt-faq" id="questions" aria-labelledby="wt-faq-title">
+      <div class="wt-wrap">
+        <div class="wt-faq__grid">
+          <h2 class="wt-display wt-xl" id="wt-faq-title">What people often ask.</h2>
+          <dl class="wt-qa" id="wt-qa">
+            <div>
+              <dt>What happens at a first consultation?</dt>
+              <dd>We start by listening, then look closely at the scalp. Before you leave, we talk through what we found and what we suggest.</dd>
+            </div>
+            <div>
+              <dt>How long does an appointment last?</dt>
+              <dd>Appointments last around an hour.</dd>
+            </div>
+            <div>
+              <dt>Can you promise results?</dt>
+              <dd>No. Hair and scalp respond differently from person to person, and it would not be fair to promise an outcome. Your plan sets out what we'll try, and what to expect.</dd>
+            </div>
+            <div>
+              <dt>Do I need to buy products?</dt>
+              <dd>No. If something from our home care range suits your plan, we'll explain why and how to use it. The choice is yours.</dd>
+            </div>
+            <div>
+              <dt>What should I bring?</dt>
+              <dd>A list of any medication you take and the products you use on your hair and scalp. That is all we need to begin.</dd>
+            </div>
+            <div>
+              <dt>How do orders and delivery work?</dt>
+              <dd>Orders go through our secure Shopify checkout. Prices and delivery options are shown there before you pay.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOK: the page turns to evening -->
+    <section class="wt-book" id="book" aria-labelledby="wt-book-title">
+      <div class="wt-book__hair" id="wt-book-hair" aria-hidden="true"><canvas></canvas></div>
+      <div class="wt-wrap">
+        <h2 class="wt-display wt-xl wt-book__title" id="wt-book-title">Every scalp tells<br>its own story.<br><em>Tell us yours.</em></h2>
+        <!-- On Shopify this posts to the store's own contact form. Elsewhere it stays on the page. -->
+        <form class="wt-letter" id="wt-book-form" method="post" action="/contact#wt-book-form" accept-charset="UTF-8">
+          <input type="hidden" name="form_type" value="contact">
+          <input type="hidden" name="utf8" value="✓">
+          <p class="wt-letter__text">
+            <label for="wt-f-name">My name is</label>
+            <input id="wt-f-name" name="contact[name]" type="text" autocomplete="name" placeholder="your name" required>.
+            <label for="wt-f-message">I have noticed</label>
+            <input id="wt-f-message" name="contact[body]" type="text" placeholder="what you have noticed" required>
+            <label for="wt-f-interest">and would like to start with</label>
+            <select id="wt-f-interest" name="contact[interest]">
+              <option value="Not sure yet">whatever you suggest</option>
+              <option value="Scalp assessment">a scalp assessment</option>
+              <option value="Hair loss consultation">a hair loss consultation</option>
+              <option value="Treatment plan">a treatment plan</option>
+            </select>.
+            <label for="wt-f-email">You can reach me at</label>
+            <input id="wt-f-email" name="contact[email]" type="email" autocomplete="email" placeholder="your email" required>
+            <label for="wt-f-phone">or on</label>
+            <input id="wt-f-phone" name="contact[phone]" type="tel" autocomplete="tel" placeholder="your telephone, if you like">.
+          </p>
+          <div class="wt-letter__foot">
+            <button class="wt-btn wt-btn--ivory" type="submit" id="wt-send">Send</button>
+          </div>
+          <p class="wt-note" id="wt-form-status" role="status" hidden></p>
+        </form>
+        <!-- Clinic details: placeholders in the same form as the brand guidelines. Replace with the real ones. -->
+        <dl class="wt-contact">
+          <div><dt>Clinic</dt><dd>Clinic address, City</dd></div>
+          <div><dt>Telephone</dt><dd>+00 0000 000 000</dd></div>
+          <div><dt>Email</dt><dd>name@yourdomain.com</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="wt-footer">
+    <div class="wt-wrap">
+      <div class="wt-footer__brand" id="wt-footer-brand">
+        <img class="wt-footer__mark" src="assets/weller-monogram-lg.webp" width="900" height="647" alt="" loading="lazy">
+        <img class="wt-footer__word" src="assets/weller-wordmark.png" width="1400" height="322" alt="Weller Trichology" loading="lazy">
+      </div>
+      <div class="wt-footer__row">
+        <nav class="wt-footer__nav" aria-label="Footer">
+          <a class="wt-navlink" href="#approach">Approach</a>
+          <a class="wt-navlink" href="#about">About</a>
+          <a class="wt-navlink" href="#consultations">Consultations</a>
+          <a class="wt-navlink" href="#shop">Shop</a>
+          <a class="wt-navlink" href="#questions">Questions</a>
+          <a class="wt-navlink" href="#book">Book</a>
+        </nav>
+        <!-- Shown only when the page runs on the Shopify store, where these policy pages exist -->
+        <p class="wt-footer__policies" data-shopify-only hidden>
+          <a class="wt-link" href="/policies/privacy-policy">Privacy</a>
+          <a class="wt-link" href="/policies/shipping-policy">Delivery</a>
+          <a class="wt-link" href="/policies/refund-policy">Returns</a>
+          <a class="wt-link" href="/policies/terms-of-service">Terms</a>
+        </p>
+        <p class="wt-fine">© 2026 Weller Trichology</p>
+      </div>
+      <p class="wt-footer__fine">Our advice does not replace medical care. If you have a medical concern, please speak to your doctor.</p>
+    </div>
+  </footer>
+
+  <!-- MENU (small screens) -->
+  <dialog class="wt-drawer" id="wt-menu" aria-labelledby="wt-menu-title">
+    <div class="wt-drawer__head">
+      <h2 class="wt-drawer__title" id="wt-menu-title">Menu</h2>
+      <button class="wt-navlink" type="button" data-close>Close</button>
+    </div>
+    <div class="wt-drawer__body">
+      <ul class="wt-menu__list">
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#consultations">Consultations</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#questions">Questions</a></li>
+        <li><a href="#book">Book a consultation</a></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <!-- BAG -->
+  <dialog class="wt-drawer" id="wt-bag" aria-labelledby="wt-bag-title">
+    <div class="wt-drawer__head">
+      <h2 class="wt-drawer__title" id="wt-bag-title">Your bag</h2>
+      <button class="wt-navlink" type="button" data-close>Close</button>
+    </div>
+    <div class="wt-drawer__body" id="wt-bag-lines"></div>
+    <div class="wt-drawer__foot" id="wt-bag-foot"></div>
+  </dialog>
+
+  <p class="wt-sr" id="wt-live" role="status" aria-live="polite"></p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ==========================================================================
+     SHOPIFY SETTINGS
+     This is the only block to edit when connecting the page to the store.
+
+     domain     The store's myshopify.com address, for example
+                'weller-trichology.myshopify.com'. Leave empty when this page
+                runs inside the Shopify theme itself.
+     variantId  The numeric variant ID of each product in Shopify. With these in
+                place, "Check out" sends the bag straight to Shopify checkout
+                through a cart link: /cart/VARIANT:QTY,VARIANT:QTY
+     image      Product photo: a cut-out on a transparent ground. The photos
+                here sit on a common frame of 528 x 554 px with the product
+                standing on the lower edge, so the products line up on the
+                shelf at their true relative sizes. When empty, the page draws
+                the packaging itself.
+     size       Optional pack size shown under the name, for example '60 ml'.
+                Leave empty to show nothing.
+
+     Prices are not shown anywhere on this page. They appear at Shopify
+     checkout.
+     ========================================================================== */
+  var WT_STORE = {
+    domain: ''
+  };
+
+  var WT_PRODUCTS = [
+    {
+      id: 'boost-plus', variantId: '', image: 'assets/product-boost.webp', size: '3 oz / 90 mL',
+      name: 'Boost +', vessel: 'dropper', label: ['Boost +'],
+      summary: 'A scalp formula for men and women with medium to aggressive thinning. It combines saw palmetto extract and 11 DHT blockers with soothing aloe.',
+      use: 'Use as directed on the label, or as set out in your plan. It pairs well with Scalp Revitalizer.'
+    },
+    {
+      id: 'scalp-revitalizer', variantId: '', image: 'assets/product-scalp-revitalizer.webp', size: '4 oz / 120 mL',
+      name: 'Scalp Revitalizer', vessel: 'bottle', label: ['Scalp', 'Revitalizer'],
+      summary: 'A natural formula for men and women in the early to mid stages of thinning, hair loss or damaged hair. It is rich in panthenol and cysteine, building blocks of keratin, with B vitamins and protein-building nutrients.',
+      use: 'Apply to the scalp as directed on the label. We\'ll show you how at your appointment.'
+    },
+    {
+      id: 'hair-complex-90-day', variantId: '', image: 'assets/product-hair-complex.webp', size: '180 tablets / 90-day supply',
+      name: 'Hair Complex 90 Day', vessel: 'canister', label: ['Hair Complex', '90 Day'],
+      summary: 'A daily hair supplement for people with allergies or sensitivities. It is shellfish-free and zinc-free, with gentle ingredients chosen to support healthy hair.',
+      use: 'Take daily as directed on the label. Please speak to us or your doctor before starting any supplement.'
+    },
+    {
+      id: 'laser-cap-302', variantId: '', image: 'assets/product-laser-cap.webp', size: '',
+      name: '302 Laser Cap', vessel: 'cap', label: ['302 Laser Cap'],
+      summary: 'An FDA-cleared laser cap with 302 laser diodes for full scalp coverage. It is hands-free, runs on a portable power pack, and comes with a storage case, USB charger and one-year warranty.',
+      use: 'Wear for 30 minutes, two to three times a week, or as set out in your plan.'
+    },
+    {
+      id: 'growth-factor-plus', variantId: '', image: 'assets/product-growth-factor-pump.webp', size: '0.51 oz / 15 mL',
+      name: 'Growth Factor +', vessel: 'dropper', label: ['Growth', 'Factor +'],
+      summary: 'A non-drug formula for thinning hair, built on six growth factor proteins like those found in a healthy scalp. It also contains amino acids, B vitamins, zinc, iron, antioxidants and natural extracts.',
+      use: 'Apply to the scalp as directed on the label. We\'ll show you where and how often.'
+    }
+  ];
+
+  /* ---------- Helpers ---------- */
+  var ON_SHOPIFY = !!(window.Shopify && window.Shopify.shop);
+  var MONOGRAM = 'assets/weller-monogram.png';
+  var MAX_QTY = 10;
+  var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var root = document.getElementById('top');
+  var $ = function (sel, el) { return (el || document).querySelector(sel); };
+  var $$ = function (sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
+  var byId = {};
+  WT_PRODUCTS.forEach(function (p) { byId[p.id] = p; });
+
+  function esc(value) {
+    return String(value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function announce(message) {
+    var live = $('#wt-live');
+    if (live) { live.textContent = ''; window.setTimeout(function () { live.textContent = message; }, 50); }
+  }
+  function debounce(fn, ms) {
+    var timer;
+    return function () { window.clearTimeout(timer); timer = window.setTimeout(fn, ms); };
+  }
+
+  /* ---------- Drawn packaging (stands in for any product that has no photo) ---------- */
+  function vessel(p, detail, crop) {
+    var cx = 120;
+    function mono(x, y, w) {
+      return detail ? '<image href="' + MONOGRAM + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + (w * 0.715).toFixed(1) + '"/>' : '';
+    }
+    function name(y, size, gap) {
+      if (!detail) return '';
+      return p.label.map(function (line, i) {
+        return '<text x="' + cx + '" y="' + (y + i * gap) + '" text-anchor="middle" font-family="\'Cormorant Garamond\',Garamond,serif" font-weight="600" font-size="' + size + '" fill="#14130F">' + esc(line) + '</text>';
+      }).join('');
+    }
+    function caps(y) {
+      return detail && p.size ? '<text x="' + cx + '" y="' + y + '" text-anchor="middle" font-family="Jost,sans-serif" font-weight="500" font-size="5.6" letter-spacing="1.3" fill="#5F4A32">' + esc(p.size.toUpperCase()) + '</text>' : '';
+    }
+    function rule(y) {
+      return detail ? '<line x1="100" y1="' + y + '" x2="140" y2="' + y + '" stroke="#C9BEAD" stroke-width=".7"/>' : '';
+    }
+    function shadow(rx) {
+      return '<ellipse cx="120" cy="273" rx="' + rx + '" ry="5.5" fill="url(#wt-g-shadow)"/>';
+    }
+    var art = '';
+    switch (p.vessel) {
+      case 'pump':
+        art = shadow(64) +
+          '<rect x="66" y="42" width="40" height="8" rx="3" fill="#14130F"/>' +
+          '<rect x="66" y="42" width="9" height="15" rx="2.5" fill="#14130F"/>' +
+          '<rect x="97" y="40" width="46" height="15" rx="3" fill="url(#wt-g-ink)"/>' +
+          '<rect x="116" y="55" width="8" height="24" fill="url(#wt-g-metal)"/>' +
+          '<rect x="101" y="78" width="38" height="17" rx="2" fill="url(#wt-g-ink)"/>' +
+          '<rect x="107" y="95" width="26" height="10" fill="url(#wt-g-glass)"/>' +
+          '<path d="M72 128c0-15 13-24 30-24h36c17 0 30 9 30 24v132c0 7-5 12-12 12H84c-7 0-12-5-12-12z" fill="url(#wt-g-glass)"/>' +
+          '<rect x="80" y="116" width="4" height="148" rx="2" fill="#fff" opacity=".13"/>' +
+          '<rect x="72" y="150" width="96" height="94" fill="#F4EEE2"/>' +
+          mono(97, 161, 46) + name(213, 13.5, 13.5) + caps(238) +
+          '<rect x="72" y="150" width="96" height="94" fill="url(#wt-g-curve)"/>';
+        break;
+      case 'bottle':
+        art = shadow(62) +
+          '<rect x="90" y="58" width="60" height="35" rx="2.5" fill="url(#wt-g-metal)"/>' +
+          '<rect x="90" y="84" width="60" height="1" fill="#100802" opacity=".18"/>' +
+          '<path d="M76 116c0-14 10-24 26-24h36c16 0 26 10 26 24v144c0 7-5 12-12 12H88c-7 0-12-5-12-12z" fill="url(#wt-g-ivory)" stroke="#C9BEAD" stroke-width=".8"/>' +
+          mono(97, 150, 46) + rule(196) + name(214, 13.5, 13.5) + caps(240);
+        break;
+      case 'jar':
+        art = shadow(72) +
+          '<rect x="56" y="150" width="128" height="33" rx="3" fill="url(#wt-g-metal)"/>' +
+          '<rect x="56" y="174" width="128" height="1" fill="#100802" opacity=".2"/>' +
+          '<path d="M61 182h118v78c0 7-5 12-12 12H73c-7 0-12-5-12-12z" fill="url(#wt-g-glass)"/>' +
+          '<rect x="61" y="190" width="118" height="68" fill="#F4EEE2"/>' +
+          mono(100, 195, 40) + name(238.5, 12.5, 12) + caps(250) +
+          '<rect x="61" y="190" width="118" height="68" fill="url(#wt-g-curve)"/>';
+        break;
+      case 'dropper':
+        art = shadow(48) +
+          '<rect x="109" y="84" width="22" height="46" rx="11" fill="url(#wt-g-ink)"/>' +
+          '<rect x="102" y="126" width="36" height="22" rx="2" fill="url(#wt-g-metal)"/>' +
+          '<rect x="102" y="140" width="36" height="1" fill="#100802" opacity=".2"/>' +
+          '<rect x="108" y="148" width="24" height="11" fill="url(#wt-g-glass)"/>' +
+          '<path d="M82 180c0-13 9-22 24-22h28c15 0 24 9 24 22v80c0 7-5 12-12 12H94c-7 0-12-5-12-12z" fill="url(#wt-g-glass)"/>' +
+          '<rect x="89" y="168" width="3.5" height="96" rx="1.75" fill="#fff" opacity=".13"/>' +
+          '<rect x="82" y="186" width="76" height="72" fill="#F4EEE2"/>' +
+          mono(100, 191, 40) + name(233, 11.5, 11.5) + caps(254) +
+          '<rect x="82" y="186" width="76" height="72" fill="url(#wt-g-curve)"/>';
+        break;
+      case 'cap':
+        art = shadow(90) +
+          '<ellipse cx="136" cy="267" rx="64" ry="9" fill="url(#wt-g-glow)"/>' +
+          '<path d="M80 247C56 244 31 251 17 264c-2 3-1 6 3 6 24-5 48-7 74-7z" fill="#0B0A08"/>' +
+          '<path d="M79 248C56 246 33 252 19 264" fill="none" stroke="#F4EEE2" stroke-opacity=".16" stroke-width=".9"/>' +
+          '<path d="M74 262c0-50 26-84 62-84s60 34 60 84z" fill="url(#wt-g-ink)"/>' +
+          '<path d="M136 178c-21 19-29 50-29 84M136 178c20 19 28 50 28 84" fill="none" stroke="#F4EEE2" stroke-opacity=".13" stroke-width=".9"/>' +
+          '<path d="M74 262c0-3 0-6 1-9h120c1 3 1 6 1 9z" fill="#050403"/>' +
+          '<path d="M75 253h120" stroke="#BE9D7B" stroke-opacity=".55" stroke-width=".8"/>' +
+          '<path d="M76 262h118" stroke="#D08A54" stroke-opacity=".75" stroke-width="1.2"/>' +
+          '<ellipse cx="136" cy="178" rx="6.5" ry="2.6" fill="#2A2620"/>' +
+          '<path d="M90 234c4-22 15-38 30-46" fill="none" stroke="#F4EEE2" stroke-opacity=".1" stroke-width="5" stroke-linecap="round"/>';
+        break;
+      default: /* canister */
+        art = shadow(62) +
+          '<rect x="66" y="122" width="108" height="35" rx="3" fill="url(#wt-g-ink)"/>' +
+          '<rect x="66" y="148" width="108" height="1" fill="#F4EEE2" opacity=".14"/>' +
+          '<path d="M71 156h98v104c0 7-5 12-12 12H83c-7 0-12-5-12-12z" fill="url(#wt-g-ivory)" stroke="#C9BEAD" stroke-width=".8"/>' +
+          mono(97, 170, 46) + rule(213) + name(229, 13.5, 13.5) + caps(256);
+    }
+    /* crop: the frame ends at the foot of the vessel, so it stands on the shelf line */
+    return '<svg viewBox="' + (crop ? '0 22 240 252' : '0 0 240 300') + '" aria-hidden="true" focusable="false">' + art + '</svg>';
+  }
+  function picture(p, detail, crop) {
+    return p.image
+      ? '<img src="' + esc(p.image) + '" alt="" width="528" height="554" loading="lazy">'
+      : vessel(p, detail, crop);
+  }
+
+  /* ---------- Shop: the shelf and the chosen product ---------- */
+  var shelf = $('#wt-shelf');
+  var pickPanel = $('#wt-pick');
+  var pickedId = WT_PRODUCTS[0].id;
+  var pickQty = 1;
+
+  function renderShelf() {
+    if (!shelf) return;
+    shelf.innerHTML = WT_PRODUCTS.map(function (p, i) {
+      return '<button class="wt-shelf__item" type="button" role="tab" id="wt-tab-' + p.id + '" aria-controls="wt-pick" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '" data-pick="' + p.id + '" aria-label="' + esc(p.name) + '">' +
+        '<span class="wt-shelf__art">' + picture(p, true, true) + '</span>' +
+        '<span class="wt-shelf__label">' + esc(p.name) + '</span>' +
+      '</button>';
+    }).join('');
+  }
+  function fillPick() {
+    var p = byId[pickedId];
+    $('#wt-pick-name').textContent = p.name;
+    $('#wt-pick-size').textContent = p.size || '';
+    $('#wt-pick-size').hidden = !p.size;
+    $('#wt-pick-summary').textContent = p.summary;
+    $('#wt-pick-use').textContent = p.use;
+    $('#wt-pick-qty').textContent = pickQty;
+    pickPanel.setAttribute('aria-labelledby', 'wt-tab-' + p.id);
+  }
+  function pick(id, moveFocus) {
+    if (!byId[id]) return;
+    var changed = id !== pickedId;
+    pickedId = id;
+    pickQty = 1;
+    $$('.wt-shelf__item', shelf).forEach(function (tab) {
+      var on = tab.getAttribute('data-pick') === id;
+      tab.setAttribute('aria-selected', on);
+      tab.tabIndex = on ? 0 : -1;
+      if (on && moveFocus) tab.focus();
+      if (on && tab.scrollIntoView && shelf.scrollWidth > shelf.clientWidth + 4) {
+        tab.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+      }
+    });
+    if (changed && !REDUCED) {
+      pickPanel.classList.add('is-swapping');
+      window.setTimeout(function () { fillPick(); pickPanel.classList.remove('is-swapping'); }, 180);
+    } else {
+      fillPick();
+    }
+  }
+  if (shelf) {
+    shelf.addEventListener('keydown', function (e) {
+      var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      var ids = WT_PRODUCTS.map(function (p) { return p.id; });
+      var next = (ids.indexOf(pickedId) + step + ids.length) % ids.length;
+      pick(ids[next], true);
+    });
+  }
+  $('#wt-pick-dec').addEventListener('click', function () { pickQty = Math.max(1, pickQty - 1); $('#wt-pick-qty').textContent = pickQty; });
+  $('#wt-pick-inc').addEventListener('click', function () { pickQty = Math.min(MAX_QTY, pickQty + 1); $('#wt-pick-qty').textContent = pickQty; });
+  $('#wt-pick-add').addEventListener('click', function () { addToBag(pickedId, pickQty); });
+
+  /* ---------- Bag ---------- */
+  var BAG_KEY = 'wt-bag-v1';
+  var bag = loadBag();
+
+  function loadBag() {
+    try {
+      var raw = JSON.parse(window.localStorage.getItem(BAG_KEY) || '[]');
+      if (!Array.isArray(raw)) return [];
+      return raw.filter(function (l) { return l && byId[l.id] && l.qty > 0; })
+        .map(function (l) { return { id: l.id, qty: Math.min(MAX_QTY, Math.floor(l.qty)) }; });
+    } catch (err) { return []; }
+  }
+  function saveBag() {
+    try { window.localStorage.setItem(BAG_KEY, JSON.stringify(bag)); } catch (err) { /* storage is a convenience only */ }
+  }
+  function bagCount() { return bag.reduce(function (n, l) { return n + l.qty; }, 0); }
+
+  /* Shopify cart link. Returns null until the store is connected. */
+  function checkoutUrl() {
+    if (!bag.length) return null;
+    var parts = [];
+    for (var i = 0; i < bag.length; i++) {
+      var variant = String(byId[bag[i].id].variantId || '').trim();
+      if (!/^\d+$/.test(variant)) return null;
+      parts.push(variant + ':' + bag[i].qty);
+    }
+    var domain = String(WT_STORE.domain || '').trim().replace(/^https?:\/\//, '').replace(/\/+$/, '');
+    if (!ON_SHOPIFY && !domain) return null;
+    return (ON_SHOPIFY ? '' : 'https://' + domain) + '/cart/' + parts.join(',');
+  }
+
+  function renderBag() {
+    var count = bagCount();
+    $$('[data-bag-count]').forEach(function (el) { el.textContent = count; });
+    $$('[data-bag-button]').forEach(function (el) {
+      el.setAttribute('aria-label', 'Open bag, ' + count + (count === 1 ? ' item' : ' items'));
+    });
+
+    var lines = $('#wt-bag-lines');
+    var foot = $('#wt-bag-foot');
+    if (!lines || !foot) return;
+
+    if (!bag.length) {
+      lines.innerHTML = '<div class="wt-bag__empty"><p>Your bag is empty.</p><a class="wt-link" href="#shop">Browse home care</a></div>';
+      foot.innerHTML = '';
+      return;
+    }
+
+    lines.innerHTML = '<ul>' + bag.map(function (l) {
+      var p = byId[l.id];
+      return '<li class="wt-line-item">' +
+        '<div class="wt-line-item__thumb">' + picture(p, false, false) + '</div>' +
+        '<div class="wt-line-item__info">' +
+          '<p class="wt-line-item__name">' + esc(p.name) + '</p>' +
+          (p.size ? '<p class="wt-line-item__meta">' + esc(p.size) + '</p>' : '') +
+          '<div class="wt-line-item__row">' +
+            '<div class="wt-stepper" role="group" aria-label="Quantity of ' + esc(p.name) + '">' +
+              '<button type="button" data-dec="' + p.id + '" aria-label="Decrease quantity of ' + esc(p.name) + '">&minus;</button>' +
+              '<output>' + l.qty + '</output>' +
+              '<button type="button" data-inc="' + p.id + '" aria-label="Increase quantity of ' + esc(p.name) + '">+</button>' +
+            '</div>' +
+            '<button class="wt-link" type="button" data-remove="' + p.id + '" aria-label="Remove ' + esc(p.name) + '">Remove</button>' +
+          '</div>' +
+        '</div>' +
+      '</li>';
+    }).join('') + '</ul>';
+
+    var url = checkoutUrl();
+    foot.innerHTML =
+      '<p class="wt-fine">Prices, delivery and taxes are shown at checkout.</p>' +
+      (url
+        ? '<a class="wt-btn wt-btn--primary wt-btn--block" href="' + esc(url) + '">Check out</a>'
+        : '<button class="wt-btn wt-btn--primary wt-btn--block" type="button" data-preview-checkout>Check out</button>' +
+          '<p class="wt-note" id="wt-checkout-note" role="status">Preview: checkout opens in Shopify once the store is connected.</p>');
+  }
+
+  function lineQty(id) {
+    var line = bag.filter(function (l) { return l.id === id; })[0];
+    return line ? line.qty : 0;
+  }
+  function setQty(id, qty) {
+    var line = bag.filter(function (l) { return l.id === id; })[0];
+    if (qty <= 0) {
+      bag = bag.filter(function (l) { return l.id !== id; });
+    } else if (line) {
+      line.qty = Math.min(MAX_QTY, qty);
+    } else {
+      bag.push({ id: id, qty: Math.min(MAX_QTY, qty) });
+    }
+    saveBag();
+    renderBag();
+  }
+  function addToBag(id, qty) {
+    if (!byId[id]) return;
+    setQty(id, lineQty(id) + (qty || 1));
+    announce(byId[id].name + ' added to your bag.');
+    openDialog('wt-bag');
+  }
+
+  /* ---------- Dialogs ---------- */
+  function closeDialogs() {
+    $$('dialog[open]').forEach(function (d) { d.close(); });
+  }
+  function openDialog(id) {
+    var dialog = document.getElementById(id);
+    if (!dialog) return;
+    closeDialogs();
+    if (typeof dialog.showModal === 'function') { dialog.showModal(); } else { dialog.setAttribute('open', ''); }
+  }
+  $$('dialog').forEach(function (dialog) {
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+  });
+
+  /* ---------- Consultations index ---------- */
+  var indexItems = $$('#wt-index > li');
+  function activate(item) {
+    indexItems.forEach(function (li) {
+      var on = li === item;
+      li.classList.toggle('is-active', on);
+      var btn = $('.wt-index__name', li);
+      if (btn) btn.setAttribute('aria-current', on ? 'true' : 'false');
+    });
+  }
+  indexItems.forEach(function (li) {
+    var btn = $('.wt-index__name', li);
+    if (!btn) return;
+    btn.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') activate(li); });
+    btn.addEventListener('focus', function () { activate(li); });
+    btn.addEventListener('click', function () { activate(li); });
+  });
+
+  /* ---------- Clicks ---------- */
+  function setInterest(value) {
+    var select = $('#wt-f-interest');
+    if (!select) return;
+    $$('option', select).forEach(function (o) { if (o.value === value) select.value = value; });
+  }
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-open],[data-close],[data-pick],[data-inc],[data-dec],[data-remove],[data-preview-checkout],a[href^="#"]') : null;
+    if (!el) return;
+
+    if (el.hasAttribute('data-open')) { openDialog(el.getAttribute('data-open')); return; }
+    if (el.hasAttribute('data-close')) { var d = el.closest('dialog'); if (d) d.close(); return; }
+    if (el.hasAttribute('data-pick')) { pick(el.getAttribute('data-pick'), false); return; }
+    if (el.hasAttribute('data-inc')) { var a = el.getAttribute('data-inc'); setQty(a, lineQty(a) + 1); return; }
+    if (el.hasAttribute('data-dec')) { var b = el.getAttribute('data-dec'); setQty(b, lineQty(b) - 1); return; }
+    if (el.hasAttribute('data-remove')) {
+      var r = el.getAttribute('data-remove');
+      setQty(r, 0);
+      announce(byId[r].name + ' removed from your bag.');
+      return;
+    }
+    if (el.hasAttribute('data-preview-checkout')) {
+      var note = $('#wt-checkout-note');
+      if (note) {
+        note.classList.add('is-active');
+        note.textContent = 'This is a preview, so there is nothing to pay. Checkout opens in Shopify once the store address and variant IDs are added to the settings in the page script.';
+      }
+      return;
+    }
+
+    /* In-page links: scroll to the section and move focus there */
+    var hash = el.getAttribute('href');
+    var target = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+    if (!target) return;
+    e.preventDefault();
+    closeDialogs();
+    if (el.hasAttribute('data-interest')) setInterest(el.getAttribute('data-interest'));
+    target.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  });
+
+  /* ---------- Booking form ---------- */
+  var form = $('#wt-book-form');
+  var status = $('#wt-form-status');
+  if (form && status) {
+    form.addEventListener('submit', function (e) {
+      if (ON_SHOPIFY) return; /* Shopify receives the form and emails the store's contact address */
+      e.preventDefault();
+      status.hidden = false;
+      status.textContent = 'This preview is not connected to an inbox, so nothing has been sent. On the live Shopify store, this form sends your request to the clinic.';
+    });
+    if (/[?&]contact_posted=true/.test(window.location.search)) {
+      status.hidden = false;
+      status.textContent = 'Thank you. We have your request and will reply with times that suit you.';
+    }
+  }
+  if (ON_SHOPIFY) {
+    $$('[data-shopify-only]').forEach(function (el) { el.hidden = false; });
+  }
+
+  /* ==========================================================================
+     HAIR: nothing here is a photograph. Every hair is drawn live, at the
+     resolution of the screen it is on, so it stays sharp at any size. A body of
+     hair is three layers of separate fibres over a dark core. Each fibre has its
+     own tone, its own width and its own tilt, and the tilt decides where along
+     its length it catches the light. That is what breaks one flat sheen into
+     the many fine glints of real hair.
+     ========================================================================== */
+  var HAIR = (function () {
+    function context(canvas) {
+      var gl = null;
+      try { gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false }); } catch (err) { gl = null; }
+      if (!gl) return null;
+      var fine = gl.getShaderPrecisionFormat ? gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT) : null;
+      if (!fine || !fine.precision) return null;
+      return gl;
+    }
+    /* 256 rows of smooth random values: one row per fibre, read along its length */
+    function noise(gl) {
+      var N = 256, CP = 32, data = new Uint8Array(N * N * 4), seed = 20261101;
+      function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+      for (var y = 0; y < N; y++) {
+        for (var c = 0; c < 4; c++) {
+          var cp = [];
+          for (var i = 0; i < CP; i++) cp.push(rnd());
+          for (var x = 0; x < N; x++) {
+            var p = x / N * CP, i0 = Math.floor(p), f = p - i0;
+            f = f * f * (3 - 2 * f);
+            data[(y * N + x) * 4 + c] = Math.round((cp[i0 % CP] * (1 - f) + cp[(i0 + 1) % CP] * f) * 255);
+          }
+        }
+      }
+      var tex = gl.createTexture();
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      return tex;
+    }
+    function program(gl, vs, fs, attribs) {
+      function compile(type, src) {
+        var s = gl.createShader(type);
+        gl.shaderSource(s, src); gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { if (window.console) window.console.warn('Hair shader: ' + gl.getShaderInfoLog(s)); return null; }
+        return s;
+      }
+      var a = compile(gl.VERTEX_SHADER, vs), b = compile(gl.FRAGMENT_SHADER, fs);
+      if (!a || !b) return null;
+      var p = gl.createProgram();
+      gl.attachShader(p, a); gl.attachShader(p, b);
+      for (var i = 0; i < attribs.length; i++) gl.bindAttribLocation(p, i, attribs[i]);
+      gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null;
+      return p;
+    }
+    function uniforms(gl, prog, names) {
+      var u = {};
+      for (var i = 0; i < names.length; i++) u[names[i]] = gl.getUniformLocation(prog, names[i]);
+      return u;
+    }
+
+    var HEAD = [
+      'precision highp float;',
+      'uniform sampler2D uNoise;'
+    ].join('\n') + '\n';
+
+    var SHADE = [
+      /* the colour of a hair from root (0) to tip (1): espresso, chestnut, copper, bronze, champagne */
+      'vec3 ramp(float t){',
+      '  t = clamp(t, 0.0, 1.0) * 4.0;',
+      '  vec3 c = mix(vec3(0.058, 0.030, 0.016), vec3(0.165, 0.086, 0.043), clamp(t, 0.0, 1.0));',
+      '  c = mix(c, vec3(0.385, 0.228, 0.118), clamp(t - 1.0, 0.0, 1.0));',
+      '  c = mix(c, vec3(0.690, 0.540, 0.390), clamp(t - 2.0, 0.0, 1.0));',
+      '  c = mix(c, vec3(0.860, 0.790, 0.670), clamp(t - 3.0, 0.0, 1.0));',
+      '  return c;',
+      '}',
+      'float hash(float n){ return fract(sin(n * 12.9898 + 4.1414) * 43758.5453); }',
+      /* one hair: a narrow white glint, a broad warm glow a little further along, and a faint fill */
+      'vec3 shade(float tone, float tilt, float across, float lit, float band){',
+      '  vec3 base = ramp(tone);',
+      '  float h = band + tilt;',
+      '  float r = exp(-h * h * 34.0);',
+      '  float g = h + 0.36;',
+      '  float trt = exp(-g * g * 6.5);',
+      '  float f = h - 0.80;',
+      '  float fill = exp(-f * f * 3.0);',
+      '  float cyl = sqrt(max(0.0, 1.0 - across * across));',
+      '  float pale = smoothstep(0.55, 0.9, tone);',
+      '  vec3 glow = mix(base * (2.9 - 1.5 * pale) + vec3(0.03, 0.014, 0.004), vec3(0.62, 0.43, 0.29) + pale * vec3(0.30, 0.42, 0.50), 0.26 + 0.30 * tone);',
+      '  vec3 col = base * (0.42 + 0.62 * lit) + glow * (trt * (0.20 + 0.56 * lit) + fill * 0.16 * lit) * (1.0 - 0.45 * pale) + vec3(1.0, 0.94, 0.85) * r * (0.08 + 0.30 * lit);',
+      '  return col * (0.52 + 0.48 * cyl);',
+      '}'
+    ].join('\n') + '\n';
+
+    /* handed from each point of a strip to the pixels between: direction; then place across, length along, density, tone; then distance from the tip, facing, and room across in px */
+    var VARY = 'varying vec2 vTan; varying vec4 vA; varying vec4 vB;\n';
+    var NAMES = '#define vV vA.x\n#define vS vA.y\n#define vDen vA.z\n#define vTone vA.w\n#define vEnd vB.x\n#define vNL vB.y\n#define vPx vB.z\n';
+
+    var BODY = HEAD + [
+      'uniform float uCell;',        /* fibres per unit across the lock */
+      'uniform float uR;',           /* the widest a fibre is drawn, in device pixels */
+      'uniform float uPx;',          /* device pixels per CSS pixel */
+      'uniform float uShadow;',
+      'uniform vec2 uLight;',        /* hair running this way carries the highlight */
+      'uniform vec3 uBand;',         /* highlight: gain along the curve, gain across the lock, offset */
+      'uniform float uTaper;',       /* the length over which the hairs end, one by one */
+      'uniform float uStray;'        /* how many loose hairs ride on top */
+    ].join('\n') + '\n' + VARY + NAMES + SHADE + [
+      'vec4 rnd(float id, float sl, float seed){',
+      '  return texture2D(uNoise, vec2(sl + fract(id * 0.61803), (mod(id + seed, 256.0) + 0.5) / 256.0));',
+      '}',
+      'vec4 one(float id, float x, float fw, float cells, float sl, float seed, float rpx, float sparse, float fade, vec2 lim, float tone0, float toneAmp, float tiltAmp, float lit, float band, float gone, float detail, float tip, out float pr){',
+      '  float h1 = hash(id + seed * 7.13), h2 = hash(id * 1.37 + seed + 11.0), h3 = hash(id * 2.11 + seed * 3.0 + 5.0), h4 = hash(id * 3.71 + seed * 1.7);',
+      '  float c = id + 0.5 + (h2 - 0.5) * 0.8;',
+      '  float place = abs(c) / cells;',
+      '  float edge = smoothstep(lim.x, lim.y, place);',
+      '  float len = hash(id * 5.3 + seed * 2.3) * (0.35 + 0.65 * place);',                                          /* the hairs at the heart of the lock are the longest */
+      '  float rad = min((0.34 + 0.50 * h3 * h3) / fw, rpx * (0.62 + 0.38 * vDen)) * (1.0 - 0.55 * edge);',   /* a hair keeps its own width when the lock is pulled apart */
+      '  rad *= mix(1.0, 0.3 + 0.7 * smoothstep(0.0, 0.22, tip - len), detail);',                                   /* and narrows to a point at its end */
+      '  float dpx = abs(x - c) / fw;',
+      '  float a = mix(0.7, smoothstep(rad + 0.7, rad - 0.7, dpx), detail);',
+      '  a *= mix(1.0 - sparse, step(sparse, h1), detail);',
+      '  a *= 1.0 - gone;',
+      '  a *= mix(1.0 - edge, step(edge, h4 * 0.999), detail) * (1.0 - 0.3 * edge);',                              /* the lock thins to single hairs at its edge */
+      '  a *= mix(clamp(tip / (0.35 + 0.65 * place), 0.0, 1.0), smoothstep(0.0, 0.02, tip - len), detail);',
+      '  pr = h3 + h1;',
+      '  if (a < 0.004) return vec4(0.0);',
+      '  vec4 r = rnd(id, sl, seed);',
+      '  a *= mix(1.0, smoothstep(0.40, 0.60, r.z), fade);',
+      '  float tone = tone0 + (r.x - 0.5) * toneAmp * detail + edge * 0.10;',
+      '  float tilt = ((r.y - 0.5) + (h1 - 0.5) * 0.7) * tiltAmp * detail;',
+      '  float across = clamp((x - c) / fw / max(rad, 0.01), -1.0, 1.0) * detail;',
+      '  return vec4(shade(tone, tilt, across, min(1.0, lit + edge * 0.5), band) * a, a);',
+      '}',
+      /* the three hairs nearest this pixel, the one lying on top drawn last */
+      'vec4 layer(float x, float fw, float cells, float sl, float seed, float rpx, float sparse, float fade, vec2 lim, float tone0, float toneAmp, float tiltAmp, float lit, float band, float gone, float tip){',
+      '  float detail = 1.0 - smoothstep(0.42, 0.75, fw);',                                                         /* hairs finer than a pixel blend into their neighbours instead of sparkling */
+      '  float id = floor(x);',
+      '  float p0; float p1; float p2;',
+      '  vec4 A = one(id - 1.0, x, fw, cells, sl, seed, rpx, sparse, fade, lim, tone0, toneAmp, tiltAmp, lit, band, gone, detail, tip, p0);',
+      '  vec4 B = one(id, x, fw, cells, sl, seed, rpx, sparse, fade, lim, tone0, toneAmp, tiltAmp, lit, band, gone, detail, tip, p1);',
+      '  vec4 D = one(id + 1.0, x, fw, cells, sl, seed, rpx, sparse, fade, lim, tone0, toneAmp, tiltAmp, lit, band, gone, detail, tip, p2);',
+      '  vec4 t; float q;',
+      '  if (p1 > p0) { t = A; A = B; B = t; q = p0; p0 = p1; p1 = q; }',
+      '  if (p2 > p0) { t = A; A = D; D = t; q = p0; p0 = p2; p2 = q; }',
+      '  if (p2 > p1) { t = B; B = D; D = t; }',
+      '  vec4 o = A + B * (1.0 - A.a);',
+      '  return o + D * (1.0 - o.a);',
+      '}',
+      'void main(){',
+      '  float tip = vEnd / uTaper;',
+      '  float x0 = vV * uCell;',
+      '  vec4 Wp = texture2D(uNoise, vec2(vS / 9000.0 + 0.11, (x0 / 22.0 + 0.5) / 256.0)) - 0.5;',            /* the hairs drift a little across one another */
+      '  float wsc = min(1.0, uCell / 60.0);',
+      '  float xu = x0 + Wp.z * 9.0 * wsc + 3.3;',
+      '  float xm = x0 + Wp.x * 8.0 * wsc;',
+      '  float xt = x0 * 0.5 + Wp.y * 7.0 * wsc + 0.7;',
+      '  float fm = uCell / max(vPx * uPx, 0.01), fu = fm, ft = fm * 0.5;',                                  /* fibres per pixel here: it varies smoothly, so the hair never breaks into patches */
+      '  if (tip <= 0.0 || abs(vV) > 1.14) discard;',
+      '  if (uShadow > 0.0) { float s = uShadow * smoothstep(1.14, 0.5, abs(vV)) * (0.35 + 0.65 * vDen) * smoothstep(0.0, 1.0, tip); gl_FragColor = vec4(vec3(0.063, 0.031, 0.008) * s, s); return; }',
+      '  float sl = vS / 14000.0;',
+      '  vec4 C = texture2D(uNoise, vec2(vS / 6000.0 + 0.37, (x0 / 7.0 + 90.5) / 256.0));',
+      '  vec4 G = texture2D(uNoise, vec2(vS / 11000.0 + 0.71, (x0 / 30.0 + 170.5) / 256.0));',
+      '  vec2 tn = normalize(vTan);',
+      '  float thin = 1.0 - vDen;',
+      '  float side = vV * vNL;',
+      '  float band = (tn.y * uLight.x - tn.x * uLight.y) * uBand.x + side * uBand.y + uBand.z + (C.y - 0.5) * 0.45 + (G.y - 0.5) * 0.5;',
+      '  float top = smoothstep(-1.2, 0.5, side);',
+      '  float valley = smoothstep(0.0, 0.42, G.x);',
+      '  float lit = mix(0.20, 1.0, top) * (0.62 + 0.55 * C.x) * mix(0.5, 1.0, valley);',
+      '  float tone0 = vTone + (C.z - 0.5) * 0.08 + (G.z - 0.5) * 0.10;',
+      '  vec4 M = layer(xm, fm, uCell, sl + 0.3, 71.0, uR, 0.10, 0.0, vec2(0.76, 1.0), tone0, 0.14, 1.0, lit, band, 0.0, tip);',
+      '  vec4 T = layer(xt, ft, uCell * 0.5, sl + 0.7, 133.0, uR * 0.42, 1.0 - 0.45 * uStray, 1.0, vec2(0.84, 1.07), tone0 + 0.05, 0.20, 1.2, min(1.0, lit * 1.2 + 0.1), band, 0.0, tip);',
+      '  vec4 o = T + M * (1.0 - T.a);',
+      '  if (o.a < 0.99) {',                                                                                       /* the darker hairs underneath only show between the ones on top */
+      '    vec4 U = layer(xu, fu, uCell, sl, 17.0, uR, 0.0, 0.0, vec2(0.64, 0.90), tone0 - 0.04, 0.08, 0.6, lit * 0.42, band, smoothstep(0.04, 0.30, thin), tip);',
+      '    float core = smoothstep(0.80, 0.58, abs(xu) / uCell) * smoothstep(0.26, 0.04, thin) * smoothstep(0.25, 0.6, tip);',
+      '    o = o + U * (1.0 - o.a);',
+      '    o = o + vec4(ramp(tone0) * 0.20 * core, core) * (1.0 - o.a);',
+      '  }',
+      '  gl_FragColor = o;',
+      '}'
+    ].join('\n');
+
+    /* a single loose hair, drawn as its own fine line */
+    var WISP = HEAD + [
+      'uniform float uShadow; uniform vec2 uLight; uniform vec3 uBand; uniform float uFace;',
+      'varying vec2 vTan; varying float vD; varying float vW; varying float vFade; varying float vTone; varying float vSeed; varying float vLane;'
+    ].join('\n') + '\n' + SHADE + [
+      'void main(){',
+      '  float a = clamp(vW - abs(vD) + 0.5, 0.0, 1.0) * vFade;',
+      '  if (a < 0.004) discard;',
+      '  if (uShadow > 0.0) { a *= uShadow; gl_FragColor = vec4(vec3(0.045, 0.022, 0.008) * a, a); return; }',
+      '  vec2 tn = normalize(vTan);',
+      '  float side = vLane * uFace;',
+      '  float band = (tn.y * uLight.x - tn.x * uLight.y) * uBand.x + side * uBand.y + uBand.z;',
+      '  float lit = mix(0.40, 1.0, smoothstep(-1.2, 0.5, side));',
+      '  vec3 col = shade(vTone, (hash(vSeed) - 0.5) * 1.3, vD / max(vW, 0.5), lit, band);',
+      '  gl_FragColor = vec4(col * a, a);',
+      '}'
+    ].join('\n');
+
+    return { context: context, noise: noise, program: program, uniforms: uniforms, VARY: VARY, BODY: BODY, WISP: WISP };
+  })();
+
+  /* ==========================================================================
+     A LOCK: one lock of hair laid along a curve. It moves as a net of light
+     springs: each point rests in a slow sway, holds to its neighbours along the
+     strand, and is pushed aside by the cursor or a finger. It is drawn on a net
+     twice as fine, rounded off between the points, so a push bends the hair in
+     smooth curves and never shows as corners. Where the lock is pushed apart
+     its hairs spread, each keeping its own width, so the page shows between
+     them. A few loose hairs ride on top and cross the rest. The same code draws
+     the lock in the opening and the lighter ones further down the page.
+     ========================================================================== */
+  function lock(host, canvas, cfg) {
+    if (!host || !canvas) return;
+    function fail() { host.classList.add(cfg.still); if (cfg.fail) cfg.fail(); }
+    var gl = HAIR.context(canvas);
+    if (!gl) { fail(); return; }
+
+    var NS = 120, NV = 34, VMAX = 1.36;                     /* the net that moves */
+    var COLS = NS + 1, ROWS = NV + 1, COUNT = COLS * ROWS;
+    var FS = NS * 2, FV = NV * 2;                           /* the net that is drawn */
+    var FCOLS = FS + 1, FROWS = FV + 1, FCOUNT = FCOLS * FROWS;
+    var GUIDE = cfg.guide;
+    var WISPS = 84, FLY = 18, WVERT = WISPS * COLS * 2, TAPER = 320;
+    var W = 0, H = 0, dpr = 1, cap = Math.min(window.WT_HAIR_DPR || 2, cfg.cap || 2), arcLen = 1;
+    var BAND = cfg.band || [2.6, 0.34, 0], push = cfg.push === undefined ? 1 : cfg.push, lean = cfg.light || 0, drawn = 0;
+    var baseX = new Float32Array(COUNT), baseY = new Float32Array(COUNT);
+    var norX = new Float32Array(COLS), norY = new Float32Array(COLS), half = new Float32Array(COLS);
+    var off = new Float32Array(COUNT), vel = new Float32Array(COUNT);
+    var midX = new Float32Array(FCOLS), midY = new Float32Array(FCOLS);
+    var fNorX = new Float32Array(FCOLS), fNorY = new Float32Array(FCOLS), fHalf = new Float32Array(FCOLS);
+    var along = new Float32Array(FCOLS * ROWS), fine = new Float32Array(FCOUNT);
+    var dyn = new Float32Array(FCOUNT * 3);                 /* x, y, room across the lock: changes every frame */
+    var fix = new Float32Array(FCOUNT * 6);                 /* t, v, tangent, arc length, half width */
+    var lanes = new Float32Array(WISPS * COLS);             /* where each loose hair lies across the lock, along its length */
+    var wdyn = new Float32Array(WVERT * 4);                 /* x, y, normal */
+    var wfix = new Float32Array(WVERT * 8);                 /* side, t, lane, seed, tone, radius, from, to */
+    var lineX = new Float32Array(COLS), lineY = new Float32Array(COLS);
+    var grow = REDUCED ? 1 : 0, arrived = cfg.grow !== 'view', clock = 0, last = 0, running = false, visible = true, ready = false, lost = false;
+    var light = 0, frames = 0, counted = 0, spent = 0, eased = false;
+    var ptr = { x: -9999, y: -9999, vx: 0, vy: 0, on: false };
+
+    var body = HAIR.program(gl, [
+      'attribute vec3 aDyn; attribute vec4 aFix; attribute vec2 aArc;',
+      'uniform vec2 uRes; uniform vec2 uShift; uniform vec2 uTone; uniform float uGrow;',
+      HAIR.VARY,
+      'void main(){',
+      '  vec2 p = (aDyn.xy + uShift) / uRes * 2.0 - 1.0;',
+      '  gl_Position = vec4(p.x, -p.y, 0.0, 1.0);',
+      '  vTan = aFix.zw;',
+      '  vA = vec4(aFix.y, aArc.x, clamp((3.0 - aDyn.z / aArc.y) / 1.8, 0.0, 1.0), mix(uTone.x, uTone.y, aFix.x));',
+      '  vB = vec4(uGrow - aArc.x, dot(vec2(aFix.w, -aFix.z), vec2(-0.35, -0.94)), aDyn.z, 0.0);',
+      '}'
+    ].join('\n'), HAIR.BODY, ['aDyn', 'aFix', 'aArc']);
+    var wisp = HAIR.program(gl, [
+      'attribute vec4 aDyn; attribute vec4 aA; attribute vec4 aB;',
+      'uniform vec2 uRes; uniform vec2 uShift; uniform vec2 uTone; uniform float uGrow; uniform float uArc; uniform float uPx;',
+      'varying vec2 vTan; varying float vD; varying float vW; varying float vFade; varying float vTone; varying float vSeed; varying float vLane;',
+      'void main(){',
+      '  float w = aB.y;',
+      '  vec2 p = (aDyn.xy + aDyn.zw * aA.x * (w + 1.0) + uShift) / uRes * 2.0 - 1.0;',
+      '  gl_Position = vec4(p.x, -p.y, 0.0, 1.0);',
+      '  vD = aA.x * (w + 1.0) * uPx; vW = w * uPx;',
+      '  float t = aA.y;',
+      '  vFade = smoothstep(aB.z, aB.z + 0.07, t) * (1.0 - smoothstep(aB.w - 0.07, aB.w, t)) * smoothstep(0.0, 60.0, uGrow - t * uArc - 180.0 * fract(aA.w * 7.31)) * (0.62 + 0.38 * fract(aA.w * 3.17));',
+      '  vTone = mix(uTone.x, uTone.y, t) + aB.x; vSeed = aA.w; vLane = aA.z;',
+      '  vTan = vec2(-aDyn.w, aDyn.z);',
+      '}'
+    ].join('\n'), HAIR.WISP, ['aDyn', 'aA', 'aB']);
+    if (!body || !wisp) { fail(); return; }
+    var ub = HAIR.uniforms(gl, body, ['uRes', 'uShift', 'uTone', 'uGrow', 'uCell', 'uR', 'uPx', 'uShadow', 'uLight', 'uBand', 'uTaper', 'uStray', 'uNoise']);
+    var uw = HAIR.uniforms(gl, wisp, ['uRes', 'uShift', 'uTone', 'uGrow', 'uArc', 'uPx', 'uShadow', 'uLight', 'uBand', 'uFace', 'uNoise']);
+    HAIR.noise(gl);
+
+    var bufDyn = gl.createBuffer(), bufFix = gl.createBuffer(), bufWDyn = gl.createBuffer(), bufWFix = gl.createBuffer();
+    var index = new Uint16Array(FS * FV * 6), q = 0;
+    for (var i = 0; i < FS; i++) {
+      for (var j = 0; j < FV; j++) {
+        var a = i * FROWS + j, b = a + FROWS;
+        index[q++] = a; index[q++] = b; index[q++] = a + 1;
+        index[q++] = a + 1; index[q++] = b; index[q++] = b + 1;
+      }
+    }
+    var bufIndex = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufIndex);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, index, gl.STATIC_DRAW);
+    var windex = new Uint16Array(WISPS * NS * 6);
+    q = 0;
+    for (var k = 0; k < WISPS; k++) {
+      for (var s = 0; s < NS; s++) {
+        var v0 = (k * COLS + s) * 2;
+        windex[q++] = v0; windex[q++] = v0 + 1; windex[q++] = v0 + 2;
+        windex[q++] = v0 + 1; windex[q++] = v0 + 3; windex[q++] = v0 + 2;
+      }
+    }
+    var bufWIndex = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufWIndex);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, windex, gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufDyn); gl.bufferData(gl.ARRAY_BUFFER, dyn.byteLength, gl.DYNAMIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufWDyn); gl.bufferData(gl.ARRAY_BUFFER, wdyn.byteLength, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.enableVertexAttribArray(1); gl.enableVertexAttribArray(2);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.clearColor(0, 0, 0, 0);
+
+    /* the loose hairs: most cross the lock at a slight angle for part of its length, a few lift away from its edge */
+    (function () {
+      var seed = 11;
+      function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+      for (var k = 0; k < WISPS; k++) {
+        var fly = k >= WISPS - FLY;
+        var sign = rnd() < 0.5 ? -1 : 1;
+        var base = fly ? sign * (0.86 + 0.10 * rnd()) : (rnd() * 2 - 1) * 0.88;
+        var amp = (fly ? 0.02 + 0.03 * rnd() : 0.035 + 0.10 * rnd()) * (cfg.wander || 1);
+        var freq = 0.5 + 1.1 * rnd(), ph = rnd() * 6.283, ph2 = rnd() * 6.283;
+        var from, to, c = 0, reach = 1, lift = 0;
+        if (fly) {
+          c = 0.08 + 0.70 * rnd(); reach = 0.12 + 0.16 * rnd(); lift = sign * (0.07 + 0.20 * rnd());
+          from = c - 0.16 - 0.14 * rnd(); to = c + reach;
+        } else {
+          var len = 0.20 + 0.42 * rnd();
+          from = rnd() * (1.04 - len) - 0.02; to = from + len;
+        }
+        var tone = 0.02 + 0.13 * rnd(), radius = fly ? 0.36 + 0.18 * rnd() : 0.40 + 0.30 * rnd(), id = 1 + rnd() * 99;
+        for (var i = 0; i < COLS; i++) {
+          var t = i / NS;
+          var lane = base + amp * Math.sin(6.283 * freq * t + ph) + amp * 0.4 * Math.sin(6.283 * freq * 2.3 * t + ph2);
+          if (fly) lane += lift * Math.pow(Math.min(1, Math.max(0, (t - c) / reach)), 1.7);
+          lane = Math.max(-VMAX, Math.min(VMAX, lane));
+          lanes[k * COLS + i] = lane;
+          for (var side = 0; side < 2; side++) {
+            var o = ((k * COLS + i) * 2 + side) * 8;
+            wfix[o] = side ? 1 : -1; wfix[o + 1] = t; wfix[o + 2] = lane; wfix[o + 3] = id;
+            wfix[o + 4] = tone; wfix[o + 5] = radius; wfix[o + 6] = from; wfix[o + 7] = to;
+          }
+        }
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufWFix);
+      gl.bufferData(gl.ARRAY_BUFFER, wfix, gl.STATIC_DRAW);
+    })();
+
+    function build() {
+      var box = host.getBoundingClientRect();
+      W = box.width; H = box.height;
+      if (!W || !H) return false;
+      dpr = Math.min(window.devicePixelRatio || 1, cap);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      var P = GUIDE, arc = 0, px = 0, py = 0, hmin = 1e9, hmax = 0;
+      for (var i = 0; i < FCOLS; i++) {
+        var t = i / FS, mt = 1 - t;
+        var x = (mt * mt * mt * P[0][0] + 3 * mt * mt * t * P[1][0] + 3 * mt * t * t * P[2][0] + t * t * t * P[3][0]) * W;
+        var y = (mt * mt * mt * P[0][1] + 3 * mt * mt * t * P[1][1] + 3 * mt * t * t * P[2][1] + t * t * t * P[3][1]) * H;
+        var dx = (3 * mt * mt * (P[1][0] - P[0][0]) + 6 * mt * t * (P[2][0] - P[1][0]) + 3 * t * t * (P[3][0] - P[2][0])) * W;
+        var dy = (3 * mt * mt * (P[1][1] - P[0][1]) + 6 * mt * t * (P[2][1] - P[1][1]) + 3 * t * t * (P[3][1] - P[2][1])) * H;
+        var len = Math.sqrt(dx * dx + dy * dy) || 1;
+        if (i) arc += Math.sqrt((x - px) * (x - px) + (y - py) * (y - py));
+        px = x; py = y;
+        var wide = (cfg.wide[0] + cfg.wide[1] * t) * H * (1 - cfg.wide[2] * Math.sin(Math.PI * t));
+        midX[i] = x; midY[i] = y; fNorX[i] = dy / len; fNorY[i] = -dx / len; fHalf[i] = wide;
+        if (wide < hmin) hmin = wide;
+        if (wide > hmax) hmax = wide;
+        for (var r = 0; r < FROWS; r++) {
+          var n = (i * FROWS + r) * 6;
+          fix[n] = t; fix[n + 1] = (r / FV * 2 - 1) * VMAX; fix[n + 2] = dx / len; fix[n + 3] = dy / len; fix[n + 4] = arc; fix[n + 5] = wide;
+        }
+        if (!(i & 1)) {
+          var c = i >> 1;
+          norX[c] = fNorX[i]; norY[c] = fNorY[i]; half[c] = wide;
+          for (var j = 0; j < ROWS; j++) {
+            var v = (j / NV * 2 - 1) * VMAX;
+            baseX[c * ROWS + j] = x + norX[c] * v * wide;
+            baseY[c * ROWS + j] = y + norY[c] * v * wide;
+          }
+        }
+      }
+      arcLen = arc;
+      if (cfg.light === undefined) lean = Math.atan2((P[3][1] - P[0][1]) * H, (P[3][0] - P[0][0]) * W);    /* by default the sheen sits where the hair runs along its overall line */
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufFix);
+      gl.bufferData(gl.ARRAY_BUFFER, fix, gl.STATIC_DRAW);
+      /* fibres are sized to the screen: never finer than it can draw cleanly */
+      var cells = hmin * dpr / 2.6;
+      gl.useProgram(body);
+      gl.uniform1i(ub.uNoise, 0);
+      gl.uniform2f(ub.uRes, W, H);
+      gl.uniform2f(ub.uTone, cfg.tone[0], cfg.tone[1]);
+      gl.uniform1f(ub.uCell, cells);
+      gl.uniform1f(ub.uR, 0.62 * hmax * dpr / cells);
+      gl.uniform1f(ub.uPx, dpr);
+      gl.uniform1f(ub.uTaper, TAPER);
+      gl.uniform1f(ub.uStray, 1);
+      gl.uniform3f(ub.uBand, BAND[0], BAND[1], BAND[2]);
+      gl.useProgram(wisp);
+      gl.uniform1i(uw.uNoise, 0);
+      gl.uniform2f(uw.uRes, W, H);
+      gl.uniform2f(uw.uTone, cfg.tone[0], cfg.tone[1]);
+      gl.uniform1f(uw.uFace, cfg.turn * 0.94);
+      gl.uniform1f(uw.uArc, arcLen);
+      gl.uniform1f(uw.uPx, dpr);
+      gl.uniform3f(uw.uBand, BAND[0], BAND[1], BAND[2]);
+      ready = true;
+      return true;
+    }
+    function step(dt) {
+      var hold = 0.03, pull = 0.3, across = 0.045, damp = Math.pow(0.88, dt);
+      var R = Math.max(54, H * 0.11), reach = R * 2.6, on = ptr.on;
+      var px = ptr.x, py = ptr.y, pvx = ptr.vx, pvy = ptr.vy;
+      var i, j, k, n, c, r;
+      for (i = 1; i < COLS; i++) {
+        var t = i / NS, nx = norX[i], ny = norY[i];
+        var swayA = 1.5 + 6 * t * t, swayB = 0.8 + 3 * t * t;
+        for (j = 0; j < ROWS; j++) {
+          k = i * ROWS + j;
+          var o = off[k];
+          var rest = swayA * Math.sin(clock * 0.0008 + j * 0.42 + i * 0.045) + swayB * Math.sin(clock * 0.0005 + j * 0.2 - i * 0.07 + 2);
+          var nextAlong = i < NS ? off[k + ROWS] : o;
+          var up = j > 0 ? off[k - 1] : o, down = j < NV ? off[k + 1] : o;
+          var acc = (rest - o) * hold + ((off[k - ROWS] + nextAlong) * 0.5 - o) * pull + ((up + down) * 0.5 - o) * across;
+          if (on) {
+            var ex = baseX[k] + nx * o - px, ey = baseY[k] + ny * o - py;
+            var lateral = (ex * nx + ey * ny) / R, lengthwise = (ey * nx - ex * ny) / reach;   /* long along the strand, narrow across it */
+            var d2 = lateral * lateral + lengthwise * lengthwise;
+            if (d2 < 1) {
+              var fall = (1 - d2) * (1 - d2);                                                  /* eases in and out, so the push has no edge and no point */
+              acc += (lateral / Math.sqrt(lateral * lateral + 0.03) * fall * 1.15 + (pvx * nx + pvy * ny) * fall * 0.16) * push;
+            }
+          }
+          vel[k] = (vel[k] + acc * dt) * damp;
+        }
+      }
+      for (n = ROWS; n < COUNT; n++) {
+        off[n] += vel[n] * dt;
+        if (off[n] > 60) off[n] = 60; else if (off[n] < -60) off[n] = -60;
+      }
+      for (n = ROWS; n < COUNT - ROWS; n++) {                 /* a hair bends over a long length, so ease each push along the strand */
+        off[n] += ((off[n - ROWS] + off[n + ROWS]) * 0.5 - off[n]) * 0.25;
+      }
+      for (c = 1; c < COLS; c++) {                            /* hairs may crowd together, but never pass through one another */
+        var least = -half[c] * (2 * VMAX / NV) * 0.8;
+        for (r = 0; r < NV; r++) {
+          n = c * ROWS + r;
+          var room = off[n + 1] - off[n];
+          if (room < least) { room = (least - room) * 0.5; off[n] -= room; off[n + 1] += room; }
+        }
+      }
+      ptr.vx *= Math.pow(0.8, dt); ptr.vy *= Math.pow(0.8, dt);
+
+      /* round the moving net off onto the finer one: first along the strand, then across it */
+      for (i = 0; i < FCOLS; i++) {
+        c = i >> 1;
+        var cm = c > 0 ? c - 1 : 0, cp = c < NS ? c + 1 : NS, cq = c + 2 < COLS ? c + 2 : NS;
+        for (j = 0; j < ROWS; j++) {
+          along[i * ROWS + j] = (i & 1)
+            ? (off[cm * ROWS + j] + off[cq * ROWS + j]) / 48 + (off[c * ROWS + j] + off[cp * ROWS + j]) * 23 / 48
+            : (off[cm * ROWS + j] + off[cp * ROWS + j]) / 6 + off[c * ROWS + j] * 4 / 6;
+        }
+      }
+      var dv = 2 * VMAX / FV;
+      for (i = 0; i < FCOLS; i++) {
+        var from = i * ROWS, to = i * FROWS;
+        for (r = 0; r < FROWS; r++) {
+          j = r >> 1;
+          var jm = j > 0 ? j - 1 : 0, jp = j < NV ? j + 1 : NV, jq = j + 2 < ROWS ? j + 2 : NV;
+          fine[to + r] = (r & 1)
+            ? (along[from + jm] + along[from + jq]) / 48 + (along[from + j] + along[from + jp]) * 23 / 48
+            : (along[from + jm] + along[from + jp]) / 6 + along[from + j] * 4 / 6;
+        }
+        var fx = fNorX[i], fy = fNorY[i], wide = fHalf[i], mx = midX[i], my = midY[i];
+        for (r = 0; r < FROWS; r++) {
+          n = to + r;
+          var lo = r > 0 ? fine[n - 1] : fine[n], hi = r < FV ? fine[n + 1] : fine[n];
+          var space = wide + (hi - lo) / ((r > 0 && r < FV ? 2 : 1) * dv);        /* how much room the hairs have here, across the lock */
+          var place = (r / FV * 2 - 1) * VMAX * wide + fine[n];
+          dyn[n * 3] = mx + fx * place;
+          dyn[n * 3 + 1] = my + fy * place;
+          dyn[n * 3 + 2] = space < wide * 0.15 ? wide * 0.15 : space;
+        }
+      }
+      /* lay each loose hair across the lock where the lock now sits */
+      for (var w = 0; w < WISPS; w++) {
+        for (var a2 = 0; a2 < COLS; a2++) {
+          var rf = (lanes[w * COLS + a2] / VMAX + 1) * 0.5 * FV;
+          var row = rf >= FV ? FV - 1 : Math.floor(rf), f = rf - row, at = (a2 * 2 * FROWS + row) * 3;
+          lineX[a2] = dyn[at] + (dyn[at + 3] - dyn[at]) * f;
+          lineY[a2] = dyn[at + 1] + (dyn[at + 4] - dyn[at + 1]) * f;
+        }
+        for (var b2 = 0; b2 < COLS; b2++) {
+          var p0 = b2 > 0 ? b2 - 1 : 0, p1 = b2 < NS ? b2 + 1 : NS;
+          var tx = lineX[p1] - lineX[p0], ty = lineY[p1] - lineY[p0], tl = Math.sqrt(tx * tx + ty * ty) || 1;
+          var z = (w * COLS + b2) * 8;
+          wdyn[z] = wdyn[z + 4] = lineX[b2]; wdyn[z + 1] = wdyn[z + 5] = lineY[b2];
+          wdyn[z + 2] = wdyn[z + 6] = ty / tl; wdyn[z + 3] = wdyn[z + 7] = -tx / tl;
+        }
+      }
+      /* the light leans towards the cursor, so the sheen follows it along the lock */
+      var want = (on ? (0.5 - px / W) * 0.3 : 0) + 0.02 * Math.sin(clock * 0.0005);
+      light += (want - light) * Math.min(1, 0.05 * dt);
+    }
+    function draw() {
+      if (!ready || lost) return;
+      var angle = lean + light * cfg.turn, lx = Math.cos(angle), ly = Math.sin(angle), front = grow * (arcLen + TAPER);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.useProgram(body);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufDyn);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, dyn);
+      gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 12, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufFix);
+      gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 24, 0);
+      gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 24, 16);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufIndex);
+      gl.uniform1f(ub.uGrow, front);
+      gl.uniform2f(ub.uLight, lx, ly);
+      if (cfg.shadow !== 0) {
+        gl.uniform1f(ub.uShadow, 0.2); gl.uniform2f(ub.uShift, 5, 12);
+        gl.drawElements(gl.TRIANGLES, index.length, gl.UNSIGNED_SHORT, 0);
+      }
+      gl.uniform1f(ub.uShadow, 0); gl.uniform2f(ub.uShift, 0, 0);
+      gl.drawElements(gl.TRIANGLES, index.length, gl.UNSIGNED_SHORT, 0);
+      gl.useProgram(wisp);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufWDyn);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, wdyn);
+      gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 16, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufWFix);
+      gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 32, 0);
+      gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 32, 16);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufWIndex);
+      gl.uniform1f(uw.uGrow, front);
+      gl.uniform2f(uw.uLight, lx, ly);
+      gl.uniform1f(uw.uShadow, 0.34); gl.uniform2f(uw.uShift, 0.8, 1.7);
+      gl.drawElements(gl.TRIANGLES, windex.length, gl.UNSIGNED_SHORT, 0);
+      gl.uniform1f(uw.uShadow, 0); gl.uniform2f(uw.uShift, 0, 0);
+      gl.drawElements(gl.TRIANGLES, windex.length, gl.UNSIGNED_SHORT, 0);
+    }
+    function frame(now) {
+      if (!running) return;
+      var real = now - last;
+      var dt = Math.min(2.5, real / 16.67) || 1;
+      last = now;
+      clock += dt * 16.67;
+      if (grow < 1 && arrived) grow = Math.min(1, grow + dt * 0.011);
+      step(dt);
+      if (!cfg.skip || drawn++ % cfg.skip === 0) draw();                 /* a lock that fills a whole section is redrawn every other frame: it moves slowly, and costs half as much */
+      /* only a machine that stays slow for seconds on end gets a lighter drawing, once, and it is still finer than a standard screen */
+      if (!window.WT_HAIR_DPR && !eased && real < 250 && ++frames > 90) {
+        spent += real;
+        if (++counted === 150) {
+          if (spent / counted > 40 && dpr > 1.5) { cap = 1.5; eased = true; build(); }
+          counted = 0; spent = 0;
+        }
+      }
+      window.requestAnimationFrame(frame);
+    }
+    function start() {
+      if (running || REDUCED || !visible || !ready || lost) return;
+      running = true;
+      last = performance.now();
+      window.requestAnimationFrame(frame);
+    }
+    function stop() { running = false; }
+    function refresh() {
+      if (!build()) return;
+      step(1); draw(); start();
+    }
+
+    window.addEventListener('pointermove', function (e) {
+      if (!visible) return;
+      var box = host.getBoundingClientRect();
+      var x = e.clientX - box.left, y = e.clientY - box.top;
+      var inside = x > -80 && x < box.width + 80 && y > -box.height * 0.5 && y < box.height + 80;
+      if (inside && ptr.on) { ptr.vx = (x - ptr.x) * 0.6 + ptr.vx * 0.4; ptr.vy = (y - ptr.y) * 0.6 + ptr.vy * 0.4; }
+      ptr.x = x; ptr.y = y; ptr.on = inside;
+    }, { passive: true });
+    ['pointercancel', 'pointerup', 'blur'].forEach(function (type) {
+      window.addEventListener(type, function (e) {
+        if (type === 'pointerup' && e.pointerType === 'mouse') return;
+        ptr.on = false;
+      }, { passive: true });
+    });
+    document.documentElement.addEventListener('pointerleave', function () { ptr.on = false; });
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); lost = true; stop(); fail(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (entries[0].intersectionRatio >= 0.3) arrived = true;        /* a lock further down sweeps in once it is properly in view */
+        if (visible) { start(); } else { stop(); }
+      }, { threshold: [0, 0.3] }).observe(host);
+    }
+    window.addEventListener('resize', debounce(refresh, 150));
+    refresh();
+  }
+
+  /* ---------- Where the hair appears: the lock in the opening, then twice more between sections, lighter each time ---------- */
+  function initLocks() {
+    lock($('#wt-lock-box'), $('#wt-lock'), {
+      guide: [[-0.08, 0.62], [0.32, 0.90], [0.72, 0.79], [1.08, 0.475]], wide: [0.17, 0.07, 0.16],
+      tone: [0.15, 0.38], light: -0.07, turn: 1, grow: 'load', still: 'is-static'
+    });
+    var later = [
+      ['#wt-flow-a', { guide: [[1.08, 0.30], [0.66, 0.08], [0.34, 0.94], [-0.08, 0.66]], wide: [0.19, 0.05, 0.14], tone: [0.36, 0.55], light: -0.07, turn: -1, grow: 'view', still: 'is-off' }],
+      /* the closing scene: one very wide lock fills the whole section, flowing up and to the right like the brand's strand photograph */
+      ['#wt-book-hair', {
+        guide: [[-0.2, 1.12], [0.354, 0.88], [0.82, 0.466], [1.2, -0.12]], wide: [1.75, 0, 0], tone: [0.20, 0.42], turn: 1, band: [2.6, 1.5, 0],
+        grow: 'view', still: 'is-off', cap: 1.5, skip: 2, wander: 0.1, push: 0, shadow: 0,          /* push 0: the cursor moves the light here, never the hair */
+        fail: function () { var book = $('#book'); if (book) book.classList.add('is-photo'); }
+      }],
+      ['#wt-flow-b', { guide: [[-0.08, 0.34], [0.32, 0.06], [0.66, 0.96], [1.08, 0.64]], wide: [0.19, 0.05, 0.14], tone: [0.56, 0.84], light: -0.07, turn: 1, grow: 'view', still: 'is-off' }]
+    ];
+    later.forEach(function (item, order) {
+      var host = $(item[0]);
+      if (!host) return;
+      var canvas = $('canvas', host), begun = false, near = null;
+      function begin() {
+        if (begun) return;
+        begun = true;
+        if (near) near.disconnect();
+        lock(host, canvas, item[1]);
+      }
+      if (!('IntersectionObserver' in window)) { begin(); return; }
+      /* set up as you approach, or in a quiet moment after the page has opened, whichever comes first */
+      near = new IntersectionObserver(function (entries) { if (entries[0].isIntersecting) begin(); }, { rootMargin: '700px 0px' });
+      near.observe(host);
+      if ('requestIdleCallback' in window) {
+        window.setTimeout(function () { window.requestIdleCallback(begin, { timeout: 4000 }); }, 3500 + order * 1500);
+      }
+    });
+  }
+
+  /* ---------- Buttons: the sheen inside a button follows the cursor across it, as it does on the hair ---------- */
+  function initButtons() {
+    document.addEventListener('pointermove', function (e) {
+      var button = e.target && e.target.closest ? e.target.closest('.wt-btn') : null;
+      if (!button) return;
+      var box = button.getBoundingClientRect();
+      if (box.width) button.style.setProperty('--wt-mx', ((e.clientX - box.left) / box.width * 100).toFixed(1) + '%');
+    }, { passive: true });
+  }
+
+  /* ---------- Progress: the fine line under the bar follows the page from root to tip ---------- */
+  function initProgress() {
+    var bar = $('#wt-bar');
+    if (!bar) return;
+    var queued = false;
+    function set() {
+      queued = false;
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - doc.clientHeight;
+      var topNow = window.pageYOffset || doc.scrollTop || 0;
+      bar.style.setProperty('--wt-progress', (max > 0 ? Math.min(1, Math.max(0, topNow / max)) : 0).toFixed(4));
+    }
+    function ask() { if (!queued) { queued = true; window.requestAnimationFrame(set); } }
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    set();
+  }
+
+  /* ---------- Bar: ivory once past the logo; wordmark hidden while another logo is in view ---------- */
+  function initBar() {
+    var bar = $('#wt-bar');
+    var logo = $('.wt-hero__logo');
+    var foot = $('#wt-footer-brand');
+    if (!bar || !('IntersectionObserver' in window)) return;
+    if (logo) {
+      new IntersectionObserver(function (entries) {
+        bar.classList.toggle('is-solid', !entries[0].isIntersecting);
+      }).observe(logo);
+    }
+    if (foot) {
+      new IntersectionObserver(function (entries) {
+        bar.classList.toggle('is-end', entries[0].isIntersecting);
+      }).observe(foot);
+    }
+  }
+
+  renderShelf();
+  fillPick();
+  renderBag();
+  initBar();
+  initLocks();
+  initButtons();
+  initProgress();
+})();
+</script>
+</body>
+</html>
