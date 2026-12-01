@@ -134,7 +134,7 @@ body{margin:0;background:var(--wt-ivory)}
 
 /* Meet Lisa: the portrait stays in view while her letter is read; on small screens it sits above the letter */
 .wt-about__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,2.4vw,40px);align-items:start}
-.wt-about__portrait{grid-column:1 / span 5;position:sticky;top:calc(var(--wt-bar-h) + 28px);border-bottom:1px solid var(--wt-hairline)}
+.wt-about__portrait{grid-column:1 / span 5;position:sticky;top:calc(var(--wt-bar-h) + 28px)}
 .wt-about__portrait img{display:block;width:100%;height:auto}
 .wt-about__text{grid-column:7 / span 6;padding-top:clamp(8px,2vw,32px)}
 .wt-about__role{margin-top:22px;line-height:1.6;color:var(--wt-tagline)}
@@ -445,11 +445,11 @@ body{margin:0;background:var(--wt-ivory)}
       </div>
     </section>
 
-    <!-- MEET LISA: her portrait stands on a fine line, as the products do, and her letter runs beside it -->
+    <!-- MEET LISA: her portrait, shown exactly as supplied, with her letter beside it -->
     <section class="wt-section wt-about" id="about" aria-labelledby="wt-about-title">
       <div class="wt-wrap wt-about__grid">
         <figure class="wt-about__portrait">
-          <img src="assets/lisa-weller.webp" width="1128" height="1394" alt="Lisa Weller" loading="lazy">
+          <img src="assets/lisa-weller-portrait.webp" width="1128" height="1394" alt="Lisa Weller" loading="lazy">
         </figure>
         <div class="wt-about__text">
           <h2 class="wt-display wt-xl" id="wt-about-title">Meet Lisa Weller</h2>
