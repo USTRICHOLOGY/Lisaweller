@@ -20,5 +20,4 @@ Prices are not shown on the page. They appear at Shopify checkout.
 
 ## Still placeholder
 
-- Clinic address, telephone and email in the closing section.
 - The four steps in the Approach section.
